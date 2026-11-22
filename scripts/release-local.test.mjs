@@ -17,7 +17,7 @@ function fixture(t) {
   mkdirSync(join(root, 'bin'), { recursive: true });
   writeFileSync(join(root, 'LICENSE'), 'Fixture license\n');
   const calls = [];
-  return { root, calls, options: { root, preflight() {}, validate() {}, fingerprint: () => 'source-1', log() {},
+  return { root, calls, options: { root, change: 'patch', preflight() {}, validate() {}, fingerprint: () => 'source-1', log() {},
     build(root, target, options) {
       calls.push(target);
       assert.equal(options.cross, true);
@@ -64,7 +64,12 @@ test('changed source and corrupt staged packages cannot be resumed or published'
     if (target === 'windows-amd64') throw new Error('interrupted');
     return options.build(root, target, config);
   } }));
-  await assert.rejects(releaseLocal({ ...options, change: 'none', fingerprint: () => 'different-source' }), /Source changed/);
+  await assert.rejects(releaseLocal({ ...options, change: 'none', fingerprint: () => 'different-source' }), error => {
+    assert.match(error.message, /Source changed/);
+    assert.match(error.message, /VERSION=X.Y.Z/);
+    assert.doesNotMatch(error.message, /Retry unchanged source/);
+    return true;
+  });
   writeFileSync(join(root, 'bin/releases/ci-local-0.1.1/linux-amd64/postika-0.1.1-linux-amd64.deb'), 'corrupt');
   await assert.rejects(releaseLocal({ ...options, change: 'none' }), /checksum mismatch/);
 });

@@ -48,7 +48,7 @@ export function preflightLocal(root, platform = process.platform) {
     try { command(root, name, args, true); }
     catch { failures.push(`${name} ${args.join(' ')}`); }
   }
-  if (failures.length) throw new Error(`Local build prerequisites missing or unavailable:\n${failures.map(value => `  ${value}`).join('\n')}\nSee README.md: Local releases from Linux. Install/start Docker, install rcodesign, and run make setup-cross before releasing. No version was changed.`);
+  if (failures.length) throw new Error(`Local build prerequisites missing or unavailable:\n${failures.map(value => `  ${value}`).join('\n')}\nSee docs/RELEASE_COMMANDS.md: Local releases from Linux. Install/start Docker, install rcodesign, and run make setup-cross before releasing. No version was changed.`);
 }
 
 export function validateLocal(root) {
@@ -83,6 +83,7 @@ export async function releaseLocal({ root = projectRoot, change = process.env.PO
   try { fd = openSync(lock, 'wx'); }
   catch { throw new Error('Another local release is running (bin/.release-local.lock). If it crashed, check that it stopped before removing the lock.'); }
   let version;
+  let canResume = true;
   try {
     // Fail before reserving a version or spending time compiling.
     preflight(root);
@@ -97,7 +98,10 @@ export async function releaseLocal({ root = projectRoot, change = process.env.PO
     let state = { version, source, completed: [] };
     if (existsSync(stateFile)) {
       state = JSON.parse(readFileSync(stateFile, 'utf8'));
-      if (state.version !== version || state.source !== source) throw new Error(`Source changed since ${version} was started. Use a new version, or move bin/local-release/${version} and bin/releases/ci-local-${version} aside before rebuilding. Do not combine packages from different source.`);
+      if (state.version !== version || state.source !== source) {
+        canResume = false;
+        throw new Error(`Source changed since ${version} was started. Run make release-local VERSION=X.Y.Z${publish ? ' PUBLISH=1' : ''} with an unused version higher than every previously built or published release. BUMP=none cannot resume changed source. Existing packages were preserved; do not combine packages from different source.`);
+      }
     }
     const output = join(root, 'bin/releases', version);
     if (!existsSync(stateFile) && existsSync(output)) throw new Error(`Release ${version} already exists without a local build record. Use a new version; existing packages were preserved.`);
@@ -125,7 +129,7 @@ export async function releaseLocal({ root = projectRoot, change = process.env.PO
     log(`${publish ? 'Published' : 'Built'} ${version} locally. Packages: ${output}`);
     return output;
   } catch (error) {
-    throw new Error(`${error.message}${version ? '\nRetry unchanged source with make release-local BUMP=none (add PUBLISH=1 to publish). No GitHub workflow was started.' : ''}`);
+    throw new Error(`${error.message}${version && canResume ? '\nRetry unchanged source with make release-local BUMP=none (add PUBLISH=1 to publish).' : ''} No GitHub workflow was started.`);
   } finally { closeSync(fd); rmSync(lock); }
 }
 

@@ -17,7 +17,7 @@
         PackageDisplayName="Postika"
         PublisherName="CN=Postika Technologies"
         PublisherDisplayName="Postika Technologies"
-        Version="0.1.19.0"
+        Version="0.1.22.0"
         PackageDescription="Postika desktop application">
         <Capabilities>
             <Capability Name="runFullTrust" />
