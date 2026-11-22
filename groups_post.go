@@ -97,7 +97,7 @@ func (s *GroupsService) OpenPostComposer(ctx context.Context, selectedIDs []stri
 		err = clickGroupComposer(ctx, page)
 		for errors.Is(err, errFacebookLoginRequired) {
 			s.setPostStatus(facebookLoginWaitMessage)
-			if err = waitForFacebookLogin(ctx, page, s.setPostStatus); err != nil {
+			if err = waitForFacebookLogin(ctx, page, s.setPostStatus, s.tryFacebookLogin); err != nil {
 				return nil, err
 			}
 			// Reauthentication can land on the home page instead of the group.

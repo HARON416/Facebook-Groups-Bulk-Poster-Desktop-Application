@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "İşlenen gruplar"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Yayınlandı"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Onay bekleniyor"
@@ -721,6 +723,8 @@ msgstr "Facebook yanıtını kopyala"
 msgid "Response copied"
 msgstr "Yanıt kopyalandı"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Kopyalandı"
@@ -1864,6 +1868,7 @@ msgstr "(Kod {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Hata ayıklama detayları"
@@ -2417,10 +2422,8 @@ msgstr "Hesap adları URL olamaz"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "İlk gönderi onaylandı. Biçimlendirilmiş metin doğrulanamadığı için kalan gruplara gönderim durduruldu."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Profil adını değiştir"
+#~ msgid "Rename profile"
+#~ msgstr "Profil adını değiştir"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Renk<0/>"
 msgid "Appearance<0/>"
 msgstr "Görünüm<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
@@ -2598,6 +2602,7 @@ msgstr "Henüz favori yok"
 msgid "Use the star beside a theme to save it here."
 msgstr "Bir temayı buraya kaydetmek için yanındaki yıldızı kullanın."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Başka bir arama deneyin veya filtreleri temizleyin."
@@ -4386,3 +4391,108 @@ msgstr "Reklamları şimdi kaydetmeye başlayın, böylece Marketplace'te yayın
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Konut"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Günlüklerde ara"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Grupları, iletileri veya hata kodlarını ara…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Günlükleri filtrele"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Tüm etkinlikler"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Hatalar ve uyarılar"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Hatalar"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Uyarılar"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Doğrulanmadı"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Hata ayıklama ayrıntılarını kopyala"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Eşleşen günlük kaydı yok"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Bu grupta bekleyen içerik sınırına ulaştınız. Kalan gruplarla devam ediliyor."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook, geçersiz bir istek parametresi nedeniyle bu gönderiyi reddetti. Kalan gruplarla devam ediliyor."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika bir güncelleme yüklemek için yeniden başlatılıyor"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook bu fotoğrafların zaten paylaşıldığını bildiriyor. Grubu kontrol edin; bu gönderi yeniden denenmeyecek."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Kayıtlı girişi kaldır"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Kayıtlı parolayı korumak için boş bırakın. Kullanıcı adını değiştirirseniz yeni bir parola girin."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook girişi (isteğe bağlı)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Gerektiğinde otomatik giriş yapın. İki faktörlü doğrulamayı veya diğer doğrulamaları Chrome’da tamamlayın."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Kullanıcı adı (e-posta veya telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Parola"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Kayıtlı giriş bilgileri bu cihazda şifrelenir."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Profili düzenle"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Kayıtlı Facebook giriş bilgileri okunamadı."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Facebook giriş bilgileri kaydedilemedi."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Kullanıcı adı ve parolayı girin veya her ikisini de boş bırakın."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Güvenli kimlik bilgisi deposuna erişilemedi. Sistem anahtarlığının kilidini açıp tekrar deneyin."

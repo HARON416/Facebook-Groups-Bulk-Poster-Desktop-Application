@@ -1,4 +1,12 @@
 {
+  "Could not read saved Facebook login.": "login_read",
+  "Could not save Facebook login.": "login_save",
+  "Enter both username and password, or leave both blank.": "login_pair",
+  "Could not access secure credential storage. Unlock your system keyring and try again.": "login_keyring",
+  "Facebook reports these photos were already posted. Check the group; this post will not be retried.": "photos_already_posted",
+  "Postika is restarting to install an update": "update_restarting",
+  "You're at the limit for pending content in this group. Continuing with the remaining groups.": "pending_group_limit",
+  "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups.": "invalid_post_parameter",
   "First post confirmed. Remaining groups stopped because the formatted text could not be verified.": "rich_post_unvalidated",
   "Account names cannot be URLs": "account_name_url",
   "A fetched image URL is invalid. Fetch the posts again": "facebook_photo_error",

@@ -233,7 +233,7 @@ func (s *GroupsService) waitForMarketplaceLogin(ctx context.Context, browserPage
 				// Bound each probe cycle, not the user's login wait. A context
 				// replaced during navigation must not stall closure/cancellation.
 				loginProbe, stopLoginProbe := context.WithTimeout(ctx, 2*time.Second)
-				loginErr := waitForFacebookLogin(loginProbe, page.Context(loginProbe), nil)
+				loginErr := waitForFacebookLogin(loginProbe, page.Context(loginProbe), nil, s.tryFacebookLogin)
 				stopLoginProbe()
 				if errors.Is(loginErr, context.DeadlineExceeded) && ctx.Err() == nil {
 					continue

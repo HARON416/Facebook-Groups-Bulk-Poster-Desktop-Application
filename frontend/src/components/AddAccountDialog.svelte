@@ -3,9 +3,11 @@
   import { ProfileService, type AccountProfile } from '../../bindings/postika';
   import LocalizedFeedback from './LocalizedFeedback.svelte';
   import { logMessage } from './LogMessage.svelte';
+  import FacebookLoginFields from './FacebookLoginFields.svelte';
 
   let { oncreated, onclose }: { oncreated: (profile: AccountProfile) => void; onclose: () => void } = $props();
   let name = $state(''), busy = $state(false), error = $state('');
+  let username = $state(''), password = $state('');
   let dialog: HTMLDialogElement, input: HTMLInputElement;
   onMount(() => { dialog.showModal(); input.focus(); });
   function validate(field: HTMLInputElement) {
@@ -23,13 +25,13 @@
     const form = event.currentTarget as HTMLFormElement;
     if (!dialog.open || busy || event.target !== form || event.submitter !== form.querySelector('button[type="submit"]') || !form.reportValidity()) return;
     busy = true; error = '';
-    try { const profile = await ProfileService.CreateProfile(name); oncreated(profile); dialog.close(); }
+    try { const profile = await ProfileService.CreateProfileWithLogin(name, username, password); password = ''; oncreated(profile); dialog.close(); }
     catch (cause) { error = cause instanceof Error ? cause.message : String(cause); }
     finally { busy = false; }
   }
 </script>
 
-<dialog bind:this={dialog} id="add-account-dialog" class="ui-dialog" aria-labelledby="add-account-heading" aria-describedby="add-account-hint" onclick={backdrop} oncancel={(event) => { event.preventDefault(); dismiss(); }} {onclose}>
+<dialog bind:this={dialog} id="add-account-dialog" class="ui-dialog" aria-labelledby="add-account-heading" aria-describedby="add-account-hint" onclick={backdrop} oncancel={(event) => { event.preventDefault(); dismiss(); }} onclose={() => { password = ''; onclose(); }}>
   <form id="add-account-form" class="add-account" onsubmit={add}>
     <header class="ui-dialog-heading">
       <h2 id="add-account-heading" class="ui-title">Add account</h2>
@@ -39,6 +41,7 @@
       <label for="account-name">Account name</label>
       <input bind:this={input} id="account-name" name="postika-account-name" autocomplete="off" class="ui-input" bind:value={name} placeholder={/* @wc-include */ 'e.g. Business'} required maxlength="80" disabled={busy} oninput={(event) => validate(event.currentTarget)} oninvalid={(event) => validate(event.currentTarget)} />
       <p id="add-account-hint">Sign in to Facebook in the new account’s browser window.</p>
+      <FacebookLoginFields id="new-account-login" bind:username bind:password disabled={busy} />
       {#if error}<div class="error profile-error" role="alert"><LocalizedFeedback message={error} /></div>{/if}
     </div>
     <footer class="ui-dialog-footer">

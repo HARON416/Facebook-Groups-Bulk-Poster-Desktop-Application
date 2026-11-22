@@ -335,6 +335,32 @@ test('public checksum verification retries interrupted bodies with a fresh hash'
   }
 });
 
+test('public connection failures retain nested codes and distinguish them from interrupted bodies', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'postika-public-connect-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const file = join(root, 'fixture.bin');
+  writeFileSync(file, 'payload');
+  let attempts = 0;
+  const client = bunnyClient({ host: 'storage.bunnycdn.com', zone: 'fixture', password: 'fixture-secret' }, {
+    sleep: async () => {},
+    request: async () => {
+      attempts++;
+      throw new TypeError('fixture-secret', { cause: new AggregateError([
+        Object.assign(new Error('fixture-secret'), { code: 'ETIMEDOUT' }),
+        Object.assign(new Error('fixture-secret'), { code: 'ENETUNREACH' }),
+      ]) });
+    },
+  });
+  await assert.rejects(client.verifyPublic(file, 'downloads/0.1.7/fixture.bin'), error => {
+    assert.match(error.message, /connection failed \(ETIMEDOUT, ENETUNREACH\)/);
+    assert.match(error.message, /DNS\/network connectivity to the public CDN/);
+    assert.ok(!error.message.includes('fixture-secret'));
+    assert.ok(!error.message.includes('interrupted download'));
+    return true;
+  });
+  assert.equal(attempts, 15);
+});
+
 test('response cleanup failures do not abort an accepted upload', async t => {
   const root = mkdtempSync(join(tmpdir(), 'postika-cleanup-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

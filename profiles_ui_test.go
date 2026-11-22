@@ -76,6 +76,8 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	if err != nil {
 		t.Fatal(err)
 	}
+	// UI fixtures never read or write the real operating-system credential store.
+	m.loginVault = &profileLoginVault{root: m.root, key: make([]byte, 32)}
 	defer m.ServiceShutdown()
 	business, err := m.CreateProfile("Business")
 	if err != nil {
@@ -2110,6 +2112,10 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	if err := page.Keyboard.Type(input.Tab); err != nil {
 		t.Fatal(err)
 	}
+	await(`() => document.querySelector('[role=listbox]')===null && document.activeElement.matches('[data-guide-trigger]')`)
+	if err := page.Keyboard.Type(input.Tab); err != nil {
+		t.Fatal(err)
+	}
 	await(`() => document.querySelector('[role=listbox]')===null && document.activeElement?.textContent==='Add account'`)
 	page.MustElement("#post-body").MustInput("Personal draft")
 	// Use an actual disk-backed File, then delete its source before relaunch.
@@ -2518,6 +2524,8 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	page.MustElement(".add-account button[type=submit]").MustClick()
 	await(`() => document.querySelector('#add-account-dialog')?.open && document.querySelector('#account-name').validationMessage==='Account names cannot be URLs'`)
 	page.MustElement("#account-name").MustSelectAllText().MustInput("Third account")
+	page.MustElement("#new-account-login-username").MustInput("third@example.com")
+	page.MustElement("#new-account-login-password").MustInput("third-fixture-password")
 	eval(`async () => {document.querySelector('#add-account-form').requestSubmit();await new Promise(resolve=>setTimeout(resolve,300));}`)
 	if list := m.GetProfiles(); len(list.Profiles) != 2 {
 		t.Fatal("account creation accepted a submission without its Create button")
@@ -2544,6 +2552,9 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	// Rename from the hovered row without switching accounts or replacing its
 	// draft, and keep the same operation available in the shared logs window.
 	thirdID := m.GetProfiles().Selected
+	if login, err := m.GetProfileLogin(thirdID); err != nil || login.Username != "third@example.com" || !login.PasswordSaved {
+		t.Fatal("create dialog did not save optional login", err)
+	}
 	page.MustElement("#post-body").MustInput("Draft kept through rename")
 	page.MustElement("#account-profile").MustClick()
 	page.MustElement(fmt.Sprintf(`#account-options [data-profile-id="%s"]`, business.ID)).MustHover()
@@ -2551,6 +2562,9 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	page.MustElement(fmt.Sprintf(`[data-rename-profile="%s"]`, business.ID)).MustClick()
 	await(`() => document.querySelector('#rename-profile-dialog')?.open && document.activeElement.id==='rename-profile-name' && document.querySelector('#rename-profile-name').value==='Business' && document.querySelector('#account-profile .account-name').textContent==='Third account'`)
 	page.MustElement("#rename-profile-name").MustSelectAllText().MustInput("Business renamed")
+	await(`() => !document.querySelector('#edit-account-login-username').disabled`)
+	page.MustElement("#edit-account-login-username").MustInput("business@example.com")
+	page.MustElement("#edit-account-login-password").MustInput("business-fixture-password")
 	if *uiArtifactDir != "" {
 		data, err := page.Screenshot(false, &proto.PageCaptureScreenshot{})
 		if err != nil {
@@ -2574,6 +2588,7 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 		t.Fatal(err)
 	}
 	await(`() => document.querySelector('#rename-profile-name')?.value==='Business renamed'`)
+	await(`() => document.querySelector('#edit-account-login-username')?.value==='business@example.com' && document.querySelector('#edit-account-login-password')?.value===''`)
 	page.MustElement("#rename-profile-name").MustSelectAllText().MustInput("Third account")
 	page.MustElement(`#rename-profile-dialog button[type=submit]`).MustClick()
 	await(`() => document.querySelector('#rename-profile-dialog [role=alert]')?.textContent==='An account profile with this name already exists'`)
@@ -2593,9 +2608,14 @@ func testAccountWorkspacesUI(t *testing.T, pageFetchOnly bool, viewOnly ...strin
 	renameLogs.MustElement(fmt.Sprintf(`#account-options [data-profile-id="%s"]`, business.ID)).MustHover()
 	renameLogs.MustElement(fmt.Sprintf(`[data-rename-profile="%s"]`, business.ID)).MustClick()
 	awaitPage(renameLogs, `() => document.querySelector('#rename-profile-name')?.value==='Business renamed'`)
+	awaitPage(renameLogs, `() => document.querySelector('#edit-account-login-username')?.value==='business@example.com' && !!document.querySelector('#rename-profile-dialog input[type=checkbox]')`)
+	renameLogs.MustElement(`#rename-profile-dialog input[type=checkbox]`).MustClick()
 	renameLogs.MustElement("#rename-profile-name").MustSelectAllText().MustInput("Business logs")
 	renameLogs.MustElement(`#rename-profile-dialog button[type=submit]`).MustClick()
 	awaitPage(renameLogs, `() => !document.querySelector('#rename-profile-dialog') && document.querySelector('#account-profile .account-name').textContent==='Business logs' && document.title.includes('Business logs') && new URLSearchParams(location.search).get('account')==='Business logs'`)
+	if login, err := m.GetProfileLogin(business.ID); err != nil || login.PasswordSaved || login.Username != "" {
+		t.Fatal("edit dialog did not remove saved login", err)
+	}
 	if err := renameLogs.Close(); err != nil {
 		t.Fatal(err)
 	}

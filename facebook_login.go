@@ -55,7 +55,7 @@ func facebookLoginBlocked(page *rod.Page) bool {
 // Called after a login form or verification checkpoint is detected. Keep the
 // browser available for the user and require positive evidence of login before
 // resuming. Navigation can replace the JS context, so failed evaluations retry.
-func waitForFacebookLogin(ctx context.Context, page *rod.Page, progress func(string)) error {
+func waitForFacebookLogin(ctx context.Context, page *rod.Page, progress func(string), autoLogin ...func(context.Context, *rod.Page)) error {
 	ticker := time.NewTicker(500 * time.Millisecond)
 	defer ticker.Stop()
 	for {
@@ -67,6 +67,9 @@ func waitForFacebookLogin(ctx context.Context, page *rod.Page, progress func(str
 				return ctx.Err()
 			}
 			return errors.New("Posting stopped.")
+		}
+		for _, attempt := range autoLogin {
+			attempt(ctx, page)
 		}
 		login, err := page.Context(ctx).Eval(facebookLoginSelectorScript)
 		if err == nil && login.Value.Str() == "logged_in" {
@@ -111,5 +114,6 @@ func (s *GroupsService) GetLoginState(ctx context.Context) (string, error) {
 		// next poll rather than reporting a logout or an application error.
 		return "checking", nil
 	}
+	s.tryFacebookLogin(ctx, s.page)
 	return result.Value.Str(), nil
 }

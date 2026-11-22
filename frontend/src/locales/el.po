@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Ομάδες που επεξεργάστηκαν"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Δημοσιεύτηκε"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Αναμονή έγκρισης"
@@ -721,6 +723,8 @@ msgstr "Αντιγραφή απάντησης Facebook"
 msgid "Response copied"
 msgstr "Απάντηση αντιγράφηκε"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Αντιγράφηκε"
@@ -1864,6 +1868,7 @@ msgstr "(Κωδικός {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Λεπτομέρειες εντοπισμού σφαλμάτων"
@@ -2417,10 +2422,8 @@ msgstr "Τα ονόματα λογαριασμών δεν μπορούν να ε
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Η πρώτη δημοσίευση επιβεβαιώθηκε. Η δημοσίευση στις υπόλοιπες ομάδες σταμάτησε επειδή δεν ήταν δυνατή η επαλήθευση του μορφοποιημένου κειμένου."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Μετονομασία προφίλ"
+#~ msgid "Rename profile"
+#~ msgstr "Μετονομασία προφίλ"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Χρώμα<0/>"
 msgid "Appearance<0/>"
 msgstr "Εμφάνιση<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Εκκαθάριση φίλτρων"
@@ -2598,6 +2602,7 @@ msgstr "Δεν υπάρχουν αγαπημένα ακόμα"
 msgid "Use the star beside a theme to save it here."
 msgstr "Χρησιμοποιήστε το αστέρι δίπλα σε ένα θέμα για να το αποθηκεύσετε εδώ."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Δοκιμάστε άλλη αναζήτηση ή καθαρίστε τα φίλτρα."
@@ -4386,3 +4391,108 @@ msgstr "Ξεκινήστε να αποθηκεύετε διαφημίσεις τ
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Κατοικία"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Αναζήτηση στα αρχεία καταγραφής"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Αναζήτηση ομάδων, μηνυμάτων ή κωδικών σφάλματος…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Φιλτράρισμα καταγραφών"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Όλη η δραστηριότητα"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Σφάλματα και προειδοποιήσεις"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Σφάλματα"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Προειδοποιήσεις"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Μη επιβεβαιωμένο"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Αντιγραφή λεπτομερειών εντοπισμού σφαλμάτων"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Δεν βρέθηκαν αντίστοιχες καταγραφές"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Φτάσατε το όριο εκκρεμούς περιεχομένου σε αυτή την ομάδα. Συνέχεια με τις υπόλοιπες ομάδες."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Το Facebook απέρριψε αυτή τη δημοσίευση λόγω μη έγκυρης παραμέτρου αιτήματος. Συνέχεια με τις υπόλοιπες ομάδες."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Το Postika επανεκκινείται για εγκατάσταση ενημέρωσης"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Το Facebook αναφέρει ότι αυτές οι φωτογραφίες έχουν ήδη δημοσιευτεί. Ελέγξτε την ομάδα· δεν θα γίνει νέα προσπάθεια για αυτή τη δημοσίευση."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Κατάργηση αποθηκευμένης σύνδεσης"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Αφήστε κενό για να διατηρήσετε τον αποθηκευμένο κωδικό. Εισαγάγετε νέο κωδικό αν αλλάξετε το όνομα χρήστη."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Σύνδεση στο Facebook (προαιρετική)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Αυτόματη σύνδεση όταν χρειάζεται. Ολοκληρώστε τον έλεγχο δύο παραγόντων ή την επαλήθευση στο Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Όνομα χρήστη (email ή τηλέφωνο)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Τα αποθηκευμένα στοιχεία σύνδεσης κρυπτογραφούνται σε αυτή τη συσκευή."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Επεξεργασία προφίλ"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Δεν ήταν δυνατή η ανάγνωση της αποθηκευμένης σύνδεσης Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της σύνδεσης Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Εισαγάγετε όνομα χρήστη και κωδικό ή αφήστε και τα δύο κενά."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Δεν ήταν δυνατή η πρόσβαση στην ασφαλή αποθήκη διαπιστευτηρίων. Ξεκλειδώστε την κλειδοθήκη του συστήματος και δοκιμάστε ξανά."

@@ -239,6 +239,7 @@ func (s *GroupsService) fetchFacebookPage(ctx context.Context, browserPage *rod.
 				load.set("loading", fmt.Sprintf("Fetched %d of %d posts…", len(posts), count), posts)
 			})
 		case <-ticker.C:
+			s.tryFacebookLogin(ctx, page)
 			if _, err := (proto.TargetGetTargetInfo{TargetID: page.TargetID}).Call(page.Browser().Context(ctx)); err != nil {
 				return nil, errors.New("The Facebook window was closed. Fetch again to reopen it")
 			}

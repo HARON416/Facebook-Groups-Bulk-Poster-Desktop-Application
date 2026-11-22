@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Przetworzone grupy"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Opublikowano"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Oczekuje na zatwierdzenie"
@@ -721,6 +723,8 @@ msgstr "Skopiuj odpowiedź na Facebooku"
 msgid "Response copied"
 msgstr "Odpowiedź skopiowana"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Skopiowano"
@@ -1864,6 +1868,7 @@ msgstr "(Kod {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Szczegóły debugowania"
@@ -2417,10 +2422,8 @@ msgstr "Nazwy kont nie mogą być adresami URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Pierwszy post został potwierdzony. Publikowanie w pozostałych grupach zatrzymano, ponieważ nie udało się zweryfikować sformatowanego tekstu."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Zmień nazwę profilu"
+#~ msgid "Rename profile"
+#~ msgstr "Zmień nazwę profilu"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Kolor<0/>"
 msgid "Appearance<0/>"
 msgstr "Wygląd<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Wyczyść filtry"
@@ -2598,6 +2602,7 @@ msgstr "Brak ulubionych"
 msgid "Use the star beside a theme to save it here."
 msgstr "Użyj gwiazdki obok motywu, aby zapisać go tutaj."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Spróbuj innego wyszukiwania lub wyczyść filtry."
@@ -4386,3 +4391,108 @@ msgstr "Zacznij zapisywać reklamy już teraz, aby były gotowe do ponownego uż
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Nieruchomość"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Szukaj w dziennikach"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Szukaj grup, komunikatów lub kodów błędów…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtruj dzienniki"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Cała aktywność"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Błędy i ostrzeżenia"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Błędy"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Ostrzeżenia"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Niepotwierdzone"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Kopiuj szczegóły debugowania"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Brak pasujących wpisów"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Osiągnięto limit oczekujących treści w tej grupie. Publikowanie będzie kontynuowane w pozostałych grupach."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook odrzucił ten post z powodu nieprawidłowego parametru żądania. Publikowanie będzie kontynuowane w pozostałych grupach."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika uruchamia się ponownie, aby zainstalować aktualizację"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook informuje, że te zdjęcia zostały już opublikowane. Sprawdź grupę; ten post nie zostanie wysłany ponownie."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Usuń zapisane dane logowania"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Pozostaw puste, aby zachować zapisane hasło. Wprowadź nowe hasło, jeśli zmieniasz nazwę użytkownika."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Logowanie do Facebooka (opcjonalne)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Loguj automatycznie w razie potrzeby. Ukończ uwierzytelnianie dwuskładnikowe lub weryfikację w Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Nazwa użytkownika (e-mail lub telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Hasło"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Zapisane dane logowania są szyfrowane na tym urządzeniu."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Edytuj profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Nie można odczytać zapisanych danych logowania do Facebooka."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Nie można zapisać danych logowania do Facebooka."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Wprowadź nazwę użytkownika i hasło lub pozostaw oba pola puste."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Nie można uzyskać dostępu do bezpiecznego magazynu danych logowania. Odblokuj systemowy pęk kluczy i spróbuj ponownie."

@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Обработени групи"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Публикувано"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Очаква одобрение"
@@ -721,6 +723,8 @@ msgstr "Копирай отговор във Facebook"
 msgid "Response copied"
 msgstr "Отговорът е копиран"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Копирано"
@@ -1864,6 +1868,7 @@ msgstr "(Код {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Детайли за отстраняване на грешки"
@@ -2417,10 +2422,8 @@ msgstr "Имената на акаунтите не могат да бъдат U
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Първата публикация е потвърдена. Публикуването в останалите групи е спряно, защото форматираният текст не може да бъде проверен."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Преименуване на профил"
+#~ msgid "Rename profile"
+#~ msgstr "Преименуване на профил"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Цвят<0/>"
 msgid "Appearance<0/>"
 msgstr "Изглед<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Изчистване на филтрите"
@@ -2598,6 +2602,7 @@ msgstr "Все още няма любими"
 msgid "Use the star beside a theme to save it here."
 msgstr "Използвайте звездата до тема, за да я запазите тук."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Опитайте друго търсене или изчистете филтрите."
@@ -4386,3 +4391,108 @@ msgstr "Започнете да запазвате реклами сега, та
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Жилище"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Търсене в дневниците"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Търсене на групи, съобщения или кодове за грешки…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Филтриране на дневниците"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Цялата активност"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Грешки и предупреждения"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Грешки"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Предупреждения"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Непотвърдено"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Копиране на подробностите за отстраняване на грешки"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Няма съответстващи записи"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Достигнахте лимита за чакащо съдържание в тази група. Продължаваме с останалите групи."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook отхвърли тази публикация поради невалиден параметър на заявката. Продължаваме с останалите групи."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika се рестартира, за да инсталира актуализация"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook съобщава, че тези снимки вече са публикувани. Проверете групата; тази публикация няма да бъде изпращана отново."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Премахване на запазения вход"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Оставете празно, за да запазите съхранената парола. Въведете нова парола, ако променяте потребителското име."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Вход във Facebook (по избор)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Автоматичен вход при нужда. Завършете двуфакторното удостоверяване или проверката в Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Потребителско име (имейл или телефон)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Парола"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Запазените данни за вход са шифровани на това устройство."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Редактиране на профила"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Запазените данни за вход във Facebook не могат да бъдат прочетени."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Данните за вход във Facebook не могат да бъдат запазени."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Въведете потребителско име и парола или оставете и двете празни."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Няма достъп до защитеното хранилище за идентификационни данни. Отключете системния ключодържател и опитайте отново."

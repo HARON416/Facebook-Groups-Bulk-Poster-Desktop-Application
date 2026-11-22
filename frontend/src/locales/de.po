@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Verarbeitete Gruppen"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Veröffentlicht"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Warten auf Genehmigung"
@@ -721,6 +723,8 @@ msgstr "Facebook-Antwort kopieren"
 msgid "Response copied"
 msgstr "Antwort kopiert"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Kopiert"
@@ -1864,6 +1868,7 @@ msgstr "(Code {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Debug-Details"
@@ -2417,10 +2422,8 @@ msgstr "Kontonamen dürfen keine URLs sein"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Der erste Beitrag wurde bestätigt. Das Posten in den übrigen Gruppen wurde angehalten, da der formatierte Text nicht überprüft werden konnte."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Profil umbenennen"
+#~ msgid "Rename profile"
+#~ msgstr "Profil umbenennen"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Farbe<0/>"
 msgid "Appearance<0/>"
 msgstr "Darstellung<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Filter zurücksetzen"
@@ -2598,6 +2602,7 @@ msgstr "Noch keine Favoriten"
 msgid "Use the star beside a theme to save it here."
 msgstr "Mit dem Stern neben einem Theme speicherst du es hier."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Versuche eine andere Suche oder setze die Filter zurück."
@@ -4386,3 +4391,108 @@ msgstr "Beginnen Sie jetzt mit dem Speichern von Anzeigen, damit sie bei jeder V
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Immobilie"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Protokolle durchsuchen"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Gruppen, Meldungen oder Fehlercodes suchen…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Protokolle filtern"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Alle Aktivitäten"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Fehler und Warnungen"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Fehler"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Unbestätigt"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Debugdetails kopieren"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Keine passenden Protokolleinträge"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Du hast das Limit für ausstehende Inhalte in dieser Gruppe erreicht. Die übrigen Gruppen werden weiter bearbeitet."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook hat diesen Beitrag wegen eines ungültigen Anfrageparameters abgelehnt. Die übrigen Gruppen werden weiter bearbeitet."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika startet neu, um ein Update zu installieren"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook meldet, dass diese Fotos bereits gepostet wurden. Prüfe die Gruppe; dieser Beitrag wird nicht erneut gesendet."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Gespeicherte Anmeldung entfernen"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Leer lassen, um das gespeicherte Passwort zu behalten. Gib ein neues Passwort ein, wenn du den Benutzernamen änderst."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook-Anmeldung (optional)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Bei Bedarf automatisch anmelden. Schließe 2FA oder die Verifizierung in Chrome ab."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Benutzername (E-Mail oder Telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Passwort"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Die gespeicherte Anmeldung wird auf diesem Gerät verschlüsselt."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Profil bearbeiten"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Die gespeicherte Facebook-Anmeldung konnte nicht gelesen werden."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Die Facebook-Anmeldung konnte nicht gespeichert werden."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Gib Benutzername und Passwort ein oder lasse beide Felder leer."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Auf den sicheren Anmeldedatenspeicher konnte nicht zugegriffen werden. Entsperre den Systemschlüsselbund und versuche es erneut."

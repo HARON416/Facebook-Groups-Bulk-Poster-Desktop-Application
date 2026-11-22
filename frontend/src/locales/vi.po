@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Nhóm đã xử lý"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Đã xuất bản"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Chờ phê duyệt"
@@ -721,6 +723,8 @@ msgstr "Sao chép phản hồi Facebook"
 msgid "Response copied"
 msgstr "Phản hồi đã được sao chép"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Đã sao chép"
@@ -1864,6 +1868,7 @@ msgstr "(Mã {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Chi tiết gỡ lỗi"
@@ -2417,10 +2422,8 @@ msgstr "Tên tài khoản không được là URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Bài đăng đầu tiên đã được xác nhận. Việc đăng vào các nhóm còn lại đã dừng vì không thể xác minh văn bản có định dạng."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Đổi tên hồ sơ"
+#~ msgid "Rename profile"
+#~ msgstr "Đổi tên hồ sơ"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Màu sắc<0/>"
 msgid "Appearance<0/>"
 msgstr "Kiểu hiển thị<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Xóa bộ lọc"
@@ -2598,6 +2602,7 @@ msgstr "Chưa có mục yêu thích"
 msgid "Use the star beside a theme to save it here."
 msgstr "Dùng ngôi sao bên cạnh giao diện để lưu vào đây."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Thử tìm kiếm khác hoặc xóa bộ lọc."
@@ -4386,3 +4391,108 @@ msgstr "Bắt đầu lưu quảng cáo ngay bây giờ để chúng sẵn sàng 
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Nhà ở"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Tìm nhật ký"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Tìm nhóm, thông báo hoặc mã lỗi…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Lọc nhật ký"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Tất cả hoạt động"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Lỗi và cảnh báo"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Lỗi"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Cảnh báo"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Chưa xác nhận"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Sao chép chi tiết gỡ lỗi"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Không có nhật ký phù hợp"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Bạn đã đạt giới hạn nội dung đang chờ trong nhóm này. Tiếp tục với các nhóm còn lại."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook từ chối bài đăng này vì tham số yêu cầu không hợp lệ. Tiếp tục với các nhóm còn lại."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika đang khởi động lại để cài đặt bản cập nhật"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook cho biết những ảnh này đã được đăng. Hãy kiểm tra nhóm; bài đăng này sẽ không được thử lại."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Xóa thông tin đăng nhập đã lưu"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Để trống để giữ mật khẩu đã lưu. Nhập mật khẩu mới nếu bạn đổi tên người dùng."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Đăng nhập Facebook (không bắt buộc)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Tự động đăng nhập khi cần. Hoàn tất xác thực hai yếu tố hoặc xác minh trong Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Tên người dùng (email hoặc điện thoại)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Mật khẩu"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Thông tin đăng nhập đã lưu được mã hóa trên thiết bị này."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Chỉnh sửa hồ sơ"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Không thể đọc thông tin đăng nhập Facebook đã lưu."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Không thể lưu thông tin đăng nhập Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Nhập cả tên người dùng và mật khẩu hoặc để trống cả hai."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Không thể truy cập kho lưu trữ thông tin xác thực an toàn. Hãy mở khóa kho khóa hệ thống và thử lại."

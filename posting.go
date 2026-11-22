@@ -62,6 +62,9 @@ func (s *GroupsService) recordOutcome(outcome PostOutcome) {
 	if outcome.State == "failed" || outcome.State == "unknown" {
 		level = "error"
 	}
+	if outcome.alreadyPosted {
+		level = "warning"
+	}
 	message := outcome.Group.Name + ": " + outcome.Message
 	if outcome.diagnostic != "" {
 		s.appendPostingLogLocked("debug", outcome.diagnostic)
@@ -220,7 +223,7 @@ func (s *GroupsService) PublishPostWithOptions(ctx context.Context, selected []s
 		}
 		seenSelected[id] = true
 		if previous, ok := s.postLedger[priorFingerprint+id]; ok {
-			if previous.State == "unknown" {
+			if previous.State == "unknown" && !previous.alreadyPosted {
 				previous.stop = false
 				previous.Message = "Earlier submission is unconfirmed. Skipping this group and continuing with the remaining groups."
 			}
@@ -366,11 +369,11 @@ func (s *GroupsService) PublishPostWithOptions(ctx context.Context, selected []s
 	if captureErr != nil {
 		first = replayRequestFailure("unknown", "The first post could not be confirmed.", "Browser post", template.Response, template.Status, captureErr)
 	}
-	firstRetried := first.State == "unknown"
+	firstRetried := needsPostConfirmationRetry(first)
 	if firstRetried {
 		s.setPostEvent("warning", "First submission unconfirmed. Retrying request 1/3 with the captured mutation ID…")
 		response, status, retryErr := replay.sendAttempts(ctx, template.URL, template.Headers, []byte(template.Body), 1, func(body []byte, status int) bool {
-			return parsePostResponseForGroup(body, status, prepared.OpenedGroup.ID).State == "unknown"
+			return needsPostConfirmationRetry(parsePostResponseForGroup(body, status, prepared.OpenedGroup.ID))
 		})
 		if retryErr != nil {
 			first = replayRequestFailure("unknown", "The first post could not be confirmed.", "Browser post retry", response, status, retryErr)
@@ -502,37 +505,18 @@ func (s *GroupsService) PublishPostWithOptions(ctx context.Context, selected []s
 			replay.client.Jar = freshReplay.client.Jar
 			s.closeBrowserConnection()
 		}
-		photos := []string{}
-		failed := false
 		s.setPostStatus(fmt.Sprintf("Preparing post %d/%d for %s...", draftIndex+1, len(drafts), group.Name))
 		s.setPostStatus(fmt.Sprintf("Uploading images from post %d/%d for %s...", draftIndex+1, len(drafts), group.Name))
-		for imageIndex, image := range postImages {
-			if err := postingCheckpoint(ctx); err != nil {
-				return finish("stopped", "Posting stopped."), nil
-			}
+		var outcome PostOutcome
+		replay, outcome = replay.publishGroup(ctx, postBody, postImages, group.ID, func(imageIndex int) {
 			s.setPostStatus(fmt.Sprintf("%s: uploading image %d of %d…", group.Name, imageIndex+1, len(postImages)))
-			id, outcome := replay.uploadImage(ctx, image)
-			if id == "" {
-				outcome.Group = group
-				s.recordOutcome(outcome)
-				if outcome.stop {
-					return finish("stopped", outcome.Message), nil
-				}
-				failed = true
-				break
-			}
-			photos = append(photos, id)
-		}
-		if failed {
-			continue
-		}
-		s.setPostStatus(fmt.Sprintf("Posting post %d/%d to %s...", draftIndex+1, len(drafts), group.Name))
-		if err := postingCheckpoint(ctx); err != nil {
-			return finish("stopped", "Posting stopped."), nil
-		}
-		unknown.Group = group
-		s.postLedger[key] = unknown
-		outcome := replay.create(ctx, postBody, photos, group.ID)
+		}, func() {
+			s.setPostStatus(fmt.Sprintf("Posting post %d/%d to %s...", draftIndex+1, len(drafts), group.Name))
+			unknown.Group = group
+			s.postLedger[key] = unknown
+		}, func(force bool) (*postReplay, PostOutcome, bool) {
+			return s.recoverPostingGroup(ctx, replay, group, postBody, postImages, key, force)
+		})
 		outcome.Group = group
 		s.recordOutcome(outcome)
 		if outcome.State == "posted" || outcome.State == "pending" || outcome.State == "unknown" {

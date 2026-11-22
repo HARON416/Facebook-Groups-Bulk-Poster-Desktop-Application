@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Grupos processados"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Publicado"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Aguardando aprovação"
@@ -721,6 +723,8 @@ msgstr "Copiar resposta do Facebook"
 msgid "Response copied"
 msgstr "Resposta copiada"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Copiado"
@@ -1864,6 +1868,7 @@ msgstr "(Código {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Detalhes de depuração"
@@ -2417,10 +2422,8 @@ msgstr "Nomes de conta não podem ser URLs"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Primeira publicação confirmada. A publicação nos grupos restantes foi interrompida porque não foi possível verificar o texto formatado."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Renomear perfil"
+#~ msgid "Rename profile"
+#~ msgstr "Renomear perfil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Cor<0/>"
 msgid "Appearance<0/>"
 msgstr "Aparência<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Limpar filtros"
@@ -2598,6 +2602,7 @@ msgstr "Ainda não há favoritos"
 msgid "Use the star beside a theme to save it here."
 msgstr "Use a estrela ao lado de um tema para salvá-lo aqui."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Tente outra busca ou limpe os filtros."
@@ -4386,3 +4391,108 @@ msgstr "Comece a salvar anúncios agora para que eles estejam prontos para serem
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Imóvel"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Pesquisar registros"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Pesquisar grupos, mensagens ou códigos de erro…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrar registros"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Todas as atividades"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Erros e avisos"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Erros"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Avisos"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Não confirmado"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Copiar detalhes de depuração"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Nenhum registro correspondente"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Você atingiu o limite de conteúdo pendente neste grupo. Continuando com os demais grupos."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "O Facebook rejeitou esta publicação devido a um parâmetro de solicitação inválido. Continuando com os demais grupos."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "O Postika está reiniciando para instalar uma atualização"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "O Facebook informa que estas fotos já foram publicadas. Verifique o grupo; esta publicação não será tentada novamente."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Remover login salvo"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Deixe em branco para manter a senha salva. Insira uma nova senha se alterar o usuário."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Login do Facebook (opcional)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Entre automaticamente quando necessário. Conclua a autenticação em duas etapas ou a verificação no Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Usuário (e-mail ou telefone)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Senha"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "O login salvo é criptografado neste dispositivo."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Editar perfil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Não foi possível ler o login do Facebook salvo."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Não foi possível salvar o login do Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Insira usuário e senha ou deixe ambos em branco."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Não foi possível acessar o armazenamento seguro de credenciais. Desbloqueie o chaveiro do sistema e tente novamente."

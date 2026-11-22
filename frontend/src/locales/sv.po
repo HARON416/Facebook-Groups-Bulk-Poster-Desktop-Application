@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Behandlade grupper"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Publicerad"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Väntar på godkännande"
@@ -721,6 +723,8 @@ msgstr "Kopiera Facebook-svar"
 msgid "Response copied"
 msgstr "Svar kopierat"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Kopierat"
@@ -1864,6 +1868,7 @@ msgstr "(Kod {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Felsökningsdetaljer"
@@ -2417,10 +2422,8 @@ msgstr "Kontonamn får inte vara webbadresser"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Det första inlägget har bekräftats. Publiceringen i resterande grupper stoppades eftersom den formaterade texten inte kunde verifieras."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Byt namn på profil"
+#~ msgid "Rename profile"
+#~ msgstr "Byt namn på profil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Färg<0/>"
 msgid "Appearance<0/>"
 msgstr "Utseende<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Rensa filter"
@@ -2598,6 +2602,7 @@ msgstr "Inga favoriter ännu"
 msgid "Use the star beside a theme to save it here."
 msgstr "Använd stjärnan bredvid ett tema för att spara det här."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Prova en annan sökning eller rensa filtren."
@@ -4386,3 +4391,108 @@ msgstr "Börja spara annonser nu så att de är redo att återanvändas när du 
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Bostad"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Sök i loggar"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Sök efter grupper, meddelanden eller felkoder…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrera loggar"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "All aktivitet"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Fel och varningar"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Fel"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Varningar"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Obekräftat"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Kopiera felsökningsdetaljer"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Inga matchande loggposter"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Du har nått gränsen för väntande innehåll i den här gruppen. Fortsätter med de återstående grupperna."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook avvisade det här inlägget på grund av en ogiltig begärandeparameter. Fortsätter med de återstående grupperna."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika startar om för att installera en uppdatering"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook meddelar att dessa foton redan har publicerats. Kontrollera gruppen; inlägget kommer inte att skickas igen."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Ta bort sparad inloggning"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Lämna tomt för att behålla det sparade lösenordet. Ange ett nytt lösenord om du ändrar användarnamnet."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook-inloggning (valfritt)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Logga in automatiskt vid behov. Slutför tvåfaktorsautentisering eller verifiering i Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Användarnamn (e-post eller telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Lösenord"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Den sparade inloggningen är krypterad på den här enheten."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Redigera profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Kunde inte läsa den sparade Facebook-inloggningen."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Kunde inte spara Facebook-inloggningen."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Ange både användarnamn och lösenord, eller lämna båda tomma."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Kunde inte komma åt säker lagring av inloggningsuppgifter. Lås upp systemets nyckelring och försök igen."

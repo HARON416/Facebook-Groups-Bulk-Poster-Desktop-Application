@@ -73,7 +73,7 @@ func TestPostRestrictionScope(t *testing.T) {
 		{
 			name: "group rejection continues queue",
 			body: `{"data":{"story_create":null},"errors":[{"message":"A server error field_exception occured. Check server logs for details.","severity":"CRITICAL","code":1357006,"api_error_code":200,"summary":"Something went wrong","description":"We're having trouble completing your request. Please try again.","description_html":null,"description_raw":"We're having trouble completing your request. Please try again.","is_silent":false,"is_transient":false,"is_not_critical":true,"requires_reauth":false,"allow_user_retry":false,"path":["story_create"]}],"extensions":{"is_final":true}}`,
-			code: "1357006", message: "Facebook could not post to this group. Continuing with the remaining groups.",
+			code: "1357006", message: pendingGroupLimitMessage,
 		},
 		{
 			name: "account API restriction takes precedence over group code",

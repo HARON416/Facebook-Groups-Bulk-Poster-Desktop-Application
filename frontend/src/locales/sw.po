@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Makundi yaliyoshughulikiwa"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Yamechapishwa"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Kusubiri idhini"
@@ -721,6 +723,8 @@ msgstr "Nakili jibu la Facebook"
 msgid "Response copied"
 msgstr "Jibu limenakiliwa"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Imenakiliwa"
@@ -1864,6 +1868,7 @@ msgstr "(Msimbo {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Maelezo ya kutatua tatizo"
@@ -2417,10 +2422,8 @@ msgstr "Majina ya akaunti hayawezi kuwa URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Chapisho la kwanza limethibitishwa. Uchapishaji kwa makundi yaliyobaki umesimamishwa kwa sababu maandishi yenye muundo hayakuweza kuthibitishwa."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Badilisha jina la wasifu"
+#~ msgid "Rename profile"
+#~ msgstr "Badilisha jina la wasifu"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Rangi<0/>"
 msgid "Appearance<0/>"
 msgstr "Mwonekano<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Ondoa vichujio"
@@ -2598,6 +2602,7 @@ msgstr "Bado hakuna vipendwa"
 msgid "Use the star beside a theme to save it here."
 msgstr "Tumia nyota iliyo kando ya mandhari ili kuihifadhi hapa."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Jaribu utafutaji mwingine au uondoe vichujio."
@@ -4386,3 +4391,108 @@ msgstr "Anza kuhifadhi matangazo sasa ili yawe tayari kutumia tena wakati wowote
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Makazi"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Tafuta kumbukumbu"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Tafuta vikundi, ujumbe, au misimbo ya hitilafu…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Chuja kumbukumbu"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Shughuli zote"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Hitilafu na maonyo"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Hitilafu"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Maonyo"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Haijathibitishwa"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Nakili maelezo ya utatuzi"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Hakuna kumbukumbu zinazolingana"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Umefikia kikomo cha maudhui yanayosubiri idhini katika kikundi hiki. Inaendelea na vikundi vilivyobaki."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook imekataa chapisho hili kwa sababu kigezo cha ombi si sahihi. Inaendelea na vikundi vilivyobaki."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika inaanza upya ili kusakinisha sasisho"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook inaripoti kuwa picha hizi tayari zilichapishwa. Angalia kikundi; chapisho hili halitajaribiwa tena."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Ondoa taarifa za kuingia zilizohifadhiwa"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Acha wazi ili kuhifadhi nenosiri lililowekwa. Weka nenosiri jipya ukibadilisha jina la mtumiaji."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Kuingia Facebook (si lazima)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Ingia kiotomatiki inapohitajika. Kamilisha 2FA au uthibitishaji katika Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Jina la mtumiaji (barua pepe au simu)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Nenosiri"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Taarifa za kuingia zimehifadhiwa kwa usimbaji fiche kwenye kifaa hiki."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Hariri wasifu"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Imeshindwa kusoma taarifa za kuingia Facebook zilizohifadhiwa."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Imeshindwa kuhifadhi taarifa za kuingia Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Weka jina la mtumiaji na nenosiri, au acha sehemu zote mbili wazi."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Imeshindwa kufikia hifadhi salama ya vitambulisho. Fungua hifadhi ya funguo ya mfumo kisha ujaribu tena."

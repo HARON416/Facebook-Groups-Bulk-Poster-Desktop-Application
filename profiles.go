@@ -50,6 +50,7 @@ type ProfileService struct {
 	app        *application.App
 	monitor    bool
 	closed     bool
+	loginVault *profileLoginVault
 }
 
 func newProfileService(root string) (*ProfileService, error) {
@@ -135,6 +136,8 @@ func (m *ProfileService) session(id string) (*GroupsService, error) {
 		}
 		s := &GroupsService{profileID: id, profileName: profile.Name, app: m.app,
 			profileDir: browser, settingsPath: filepath.Join(dir, "settings.json"), groupsCachePath: filepath.Join(dir, "groups.json")}
+		vault, path := m.loginVaultLocked(), m.loginPath(id)
+		s.loginCredentials = func() (facebookCredentials, error) { return vault.read(path) }
 		s.updateGate = &m.updateGate
 		m.sessions[id] = s
 		if m.monitor {
@@ -186,6 +189,10 @@ func (m *ProfileService) SelectProfile(id string) error {
 }
 
 func (m *ProfileService) CreateProfile(name string) (AccountProfile, error) {
+	return m.CreateProfileWithLogin(name, "", "")
+}
+
+func (m *ProfileService) CreateProfileWithLogin(name, username, password string) (AccountProfile, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.closed {
@@ -205,10 +212,17 @@ func (m *ProfileService) CreateProfile(name string) (AccountProfile, error) {
 		return AccountProfile{}, err
 	}
 	profile := AccountProfile{ID: hex.EncodeToString(random[:]), Name: name}
+	rollback, err := m.loginVaultLocked().update(m.loginPath(profile.ID), username, password, false)
+	if err != nil {
+		return AccountProfile{}, err
+	}
 	registry := m.registry
 	registry.Profiles = append(append([]AccountProfile{}, registry.Profiles...), profile)
 	registry.Selected = profile.ID
 	if err := m.saveRegistry(registry); err != nil {
+		if restoreErr := rollback(); restoreErr != nil {
+			return AccountProfile{}, restoreErr
+		}
 		return AccountProfile{}, err
 	}
 	m.registry = registry
@@ -226,6 +240,10 @@ func validateProfileName(name string) error {
 }
 
 func (m *ProfileService) RenameProfile(id, name string) (AccountProfile, error) {
+	return m.SaveProfileWithLogin(id, name, "", "", false)
+}
+
+func (m *ProfileService) SaveProfileWithLogin(id, name, username, password string, clear bool) (AccountProfile, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.closed {
@@ -246,14 +264,26 @@ func (m *ProfileService) RenameProfile(id, name string) (AccountProfile, error) 
 	if index < 0 {
 		return AccountProfile{}, errors.New("Account profile was not found")
 	}
+	rollback, err := m.loginVaultLocked().update(m.loginPath(id), username, password, clear)
+	if err != nil {
+		return AccountProfile{}, err
+	}
 	registry := m.registry
 	registry.Profiles = append([]AccountProfile{}, registry.Profiles...)
 	registry.Profiles[index].Name = name
 	if err := m.saveRegistry(registry); err != nil {
+		if restoreErr := rollback(); restoreErr != nil {
+			return AccountProfile{}, restoreErr
+		}
 		return AccountProfile{}, err
 	}
 	m.registry = registry
 	if session := m.sessions[id]; session != nil {
+		if username != "" || password != "" || clear {
+			session.loginMu.Lock()
+			session.loginAttempt = ""
+			session.loginMu.Unlock()
+		}
 		// Names are metadata: renaming must not wait on a browser/queue mutex.
 		session.profileNameMu.Lock()
 		session.profileName = name
@@ -319,7 +349,7 @@ func (m *ProfileService) DeleteProfile(id string) error {
 	}
 	paths := []string{filepath.Join(m.root, "profiles", id)}
 	if id == "default" {
-		paths = append(paths, filepath.Join(m.root, "browser-profile"), filepath.Join(m.root, "groups.json"), filepath.Join(m.root, "settings.json"))
+		paths = append(paths, filepath.Join(m.root, "browser-profile"), filepath.Join(m.root, "groups.json"), filepath.Join(m.root, "settings.json"), m.loginPath(id))
 	}
 	for _, path := range paths {
 		if err := os.RemoveAll(path); err != nil {

@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "संसाधित समूह"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "प्रकाशित"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "अनुमोदन की प्रतीक्षा में"
@@ -721,6 +723,8 @@ msgstr "फेसबुक प्रतिक्रिया कॉपी कर
 msgid "Response copied"
 msgstr "प्रतिक्रिया कॉपी की गई"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "कॉपी किया गया"
@@ -1864,6 +1868,7 @@ msgstr "(कोड {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "डिबग विवरण"
@@ -2417,10 +2422,8 @@ msgstr "खाते के नाम URL नहीं हो सकते"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "पहली पोस्ट की पुष्टि हो गई। फ़ॉर्मैट किए गए टेक्स्ट की पुष्टि न हो पाने के कारण बाकी समूहों में पोस्ट करना रोक दिया गया।"
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "प्रोफ़ाइल का नाम बदलें"
+#~ msgid "Rename profile"
+#~ msgstr "प्रोफ़ाइल का नाम बदलें"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "रंग<0/>"
 msgid "Appearance<0/>"
 msgstr "रूप<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "फ़िल्टर साफ़ करें"
@@ -2598,6 +2602,7 @@ msgstr "अभी कोई पसंदीदा नहीं"
 msgid "Use the star beside a theme to save it here."
 msgstr "थीम को यहाँ सहेजने के लिए उसके पास का तारा इस्तेमाल करें।"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "दूसरी खोज करें या फ़िल्टर साफ़ करें।"
@@ -4386,3 +4391,108 @@ msgstr "विज्ञापनों को अभी सहेजना श�
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "मकान"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "लॉग खोजें"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "समूह, संदेश या त्रुटि कोड खोजें…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "लॉग फ़िल्टर करें"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "सभी गतिविधियाँ"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "त्रुटियाँ और चेतावनियाँ"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "त्रुटियाँ"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "चेतावनियाँ"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "पुष्टि नहीं हुई"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "डीबग विवरण कॉपी करें"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "कोई मेल खाने वाला लॉग नहीं"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "इस समूह में लंबित सामग्री की सीमा पूरी हो गई है। शेष समूहों के साथ जारी है।"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "अनुरोध का पैरामीटर अमान्य होने के कारण Facebook ने इस पोस्ट को अस्वीकार कर दिया। शेष समूहों के साथ जारी है।"
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "अपडेट इंस्टॉल करने के लिए Postika फिर से शुरू हो रहा है"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook के अनुसार ये फ़ोटो पहले ही पोस्ट की जा चुकी हैं। समूह देखें; इस पोस्ट के लिए दोबारा प्रयास नहीं किया जाएगा।"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "सहेजा हुआ लॉगिन हटाएँ"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "सहेजा हुआ पासवर्ड रखने के लिए खाली छोड़ें। उपयोगकर्ता नाम बदलने पर नया पासवर्ड दर्ज करें।"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook लॉगिन (वैकल्पिक)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "ज़रूरत पड़ने पर अपने आप लॉगिन करें। Chrome में दो-चरणीय प्रमाणीकरण या सत्यापन पूरा करें।"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "उपयोगकर्ता नाम (ईमेल या फ़ोन)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "सहेजा हुआ लॉगिन इस डिवाइस पर एन्क्रिप्ट किया गया है।"
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "प्रोफ़ाइल संपादित करें"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "सहेजा हुआ Facebook लॉगिन पढ़ा नहीं जा सका।"
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Facebook लॉगिन सहेजा नहीं जा सका।"
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "उपयोगकर्ता नाम और पासवर्ड दोनों दर्ज करें या दोनों खाली छोड़ें।"
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "सुरक्षित क्रेडेंशियल स्टोरेज तक पहुँच नहीं मिली। सिस्टम कीरिंग अनलॉक करें और फिर कोशिश करें।"

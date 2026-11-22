@@ -33,6 +33,7 @@ func TestPostingLogsUI(t *testing.T) {
 	}
 	s := &GroupsService{settingsPath: filepath.Join(t.TempDir(), "settings.json")}
 	var copiedResponse atomic.Value
+	var copiedDetails atomic.Value
 	var logRequests atomic.Int64
 	job, cancelJob := testPostingContext(s)
 	defer cancelJob()
@@ -132,6 +133,17 @@ func TestPostingLogsUI(t *testing.T) {
 			return
 		}
 		switch call.Args.MethodID {
+		case 3582277494:
+			var runID uint64
+			var logID int
+			json.Unmarshal(call.Args.Args[0], &runID)
+			json.Unmarshal(call.Args.Args[1], &logID)
+			text, err := s.postingDebugDetails(runID, logID)
+			if err != nil {
+				t.Error(err)
+				w.WriteHeader(500)
+			}
+			copiedDetails.Store(text)
 		case 558896662:
 			var runID uint64
 			var logID int
@@ -143,12 +155,17 @@ func TestPostingLogsUI(t *testing.T) {
 				w.WriteHeader(500)
 			}
 			copiedResponse.Store(text)
-		case 3106071693:
+		case 3106071693, 4192867160:
 			logRequests.Add(1)
 			var page, size int
 			json.Unmarshal(call.Args.Args[0], &page)
 			json.Unmarshal(call.Args.Args[1], &size)
-			result = s.GetPostingLogs(page, size)
+			var filter, query string
+			if len(call.Args.Args) > 2 {
+				json.Unmarshal(call.Args.Args[2], &filter)
+				json.Unmarshal(call.Args.Args[3], &query)
+			}
+			result = s.GetFilteredPostingLogs(page, size, filter, query)
 		case 3053059640:
 			s.PausePosting()
 		case 2435194967:
@@ -248,7 +265,7 @@ func TestPostingLogsUI(t *testing.T) {
 	for _, test := range []struct{ id, name, state, visible string }{
 		{"published-group", "Published replay group", "posted", "Published to Published replay group."},
 		{"pending-group", "Pending replay group", "pending", "Pending replay group: Awaiting admin approval."},
-		{"failed-group", "Failed replay group", "failed", "Failed replay group: Facebook could not post to this group."},
+		{"failed-group", "Failed replay group", "failed", "Failed replay group: You're at the limit for pending content in this group."},
 	} {
 		outcome := replay.create(job, "First\nSecond", nil, test.id)
 		if outcome.State != test.state || outcome.stop {
@@ -277,6 +294,23 @@ func TestPostingLogsUI(t *testing.T) {
 	if !ok || !strings.Contains(text, `"post_id": "replayed-post"`) || !strings.Contains(text, `"id": "published-group"`) {
 		t.Fatalf("copy action returned the wrong response: %q", text)
 	}
+	// Search covers earlier pages, and filtered entries retain their original IDs.
+	eval(`() => {const search=document.querySelector('[aria-label="Search logs"]'); search.value='Activity 12'; search.dispatchEvent(new Event('input',{bubbles:true}));}`)
+	await(`() => document.querySelector('.timeline')?.textContent.includes('Activity 12') && document.querySelectorAll('.timeline-item').length===11`)
+	eval(`() => {const search=document.querySelector('[aria-label="Search logs"]');search.value='1357006';search.dispatchEvent(new Event('input',{bubbles:true}));const filter=document.querySelector('[aria-label="Filter logs"]');filter.value='error';filter.dispatchEvent(new Event('change',{bubbles:true}));}`)
+	await(`() => document.querySelectorAll('.timeline-item').length===1 && document.querySelector('.timeline-item.error')?.textContent.includes('pending content')`)
+	eval(`() => {const row=document.querySelector('.timeline-item.error');row.querySelector('details').open=true;row.querySelector('.debug-actions button').click();}`)
+	await(`() => document.querySelector('.debug-actions button')?.textContent==='Copied'`)
+	details, _ := copiedDetails.Load().(string)
+	if !strings.Contains(details, "1357006") || !strings.Contains(details, "Failed replay group") || strings.Contains(details, `"story_create"`) {
+		t.Fatalf("incorrect copied details: %s", details)
+	}
+	eval(`() => {const search=document.querySelector('[aria-label="Search logs"]');search.value='missing fixture';search.dispatchEvent(new Event('input',{bubbles:true}));}`)
+	await(`() => document.querySelector('.empty')?.textContent.includes('No matching logs')`)
+	eval(`() => [...document.querySelectorAll('.log-filters button')].find(b=>b.textContent==='Clear filters').click()`)
+	await(`() => document.querySelectorAll('.timeline-item').length===50`)
+	eval(`() => document.querySelector('.follow').click()`)
+	await(`() => document.querySelector('.timeline')?.textContent.includes('Failed replay group')`)
 	s.beginPostingGroup(Group{ID: "next-group", Name: "Next replay group"})
 	countdownDone := make(chan error, 1)
 	go func() { countdownDone <- s.waitPostingDelay(job, 62*time.Second) }()

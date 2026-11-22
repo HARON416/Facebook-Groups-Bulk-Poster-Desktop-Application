@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Grup diproses"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Diterbitkan"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Menunggu persetujuan"
@@ -721,6 +723,8 @@ msgstr "Salin respons Facebook"
 msgid "Response copied"
 msgstr "Respons disalin"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Disalin"
@@ -1864,6 +1868,7 @@ msgstr "(Kode {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Detail debug"
@@ -2417,10 +2422,8 @@ msgstr "Nama akun tidak boleh berupa URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Postingan pertama dikonfirmasi. Grup lainnya dihentikan karena teks berformat tidak dapat diverifikasi."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Ubah nama profil"
+#~ msgid "Rename profile"
+#~ msgstr "Ubah nama profil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Warna<0/>"
 msgid "Appearance<0/>"
 msgstr "Tampilan<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Hapus filter"
@@ -2598,6 +2602,7 @@ msgstr "Belum ada favorit"
 msgid "Use the star beside a theme to save it here."
 msgstr "Gunakan bintang di samping tema untuk menyimpannya di sini."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Coba pencarian lain atau hapus filter."
@@ -4386,3 +4391,108 @@ msgstr "Mulai simpan iklan sekarang agar siap digunakan kembali setiap kali Anda
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Hunian"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Cari log"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Cari grup, pesan, atau kode kesalahan…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filter log"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Semua aktivitas"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Kesalahan dan peringatan"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Kesalahan"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Peringatan"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Belum dikonfirmasi"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Salin detail debug"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Tidak ada log yang cocok"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Anda telah mencapai batas konten tertunda di grup ini. Melanjutkan ke grup lainnya."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook menolak postingan ini karena parameter permintaan tidak valid. Melanjutkan ke grup lainnya."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika sedang memulai ulang untuk memasang pembaruan"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook melaporkan bahwa foto-foto ini sudah diposting. Periksa grup; postingan ini tidak akan dicoba lagi."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Hapus login tersimpan"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Kosongkan untuk mempertahankan kata sandi tersimpan. Masukkan kata sandi baru jika mengubah nama pengguna."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Login Facebook (opsional)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Masuk otomatis saat diperlukan. Selesaikan 2FA atau verifikasi di Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Nama pengguna (email atau telepon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Kata sandi"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Login tersimpan dienkripsi di perangkat ini."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Edit profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Tidak dapat membaca login Facebook tersimpan."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Tidak dapat menyimpan login Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Masukkan nama pengguna dan kata sandi, atau kosongkan keduanya."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Tidak dapat mengakses penyimpanan kredensial aman. Buka kunci keyring sistem dan coba lagi."

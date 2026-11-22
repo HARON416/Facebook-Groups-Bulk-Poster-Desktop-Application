@@ -10,6 +10,20 @@ const exported = {};
 new Function('require', 'exports', compiled.outputText)(() => messages, exported);
 const { parseLogMessage, hasLogDetails } = exported;
 
+test('group quota and invalid parameter failures keep readable summaries and codes', () => {
+  for (const [message, key] of [
+    ['Facebook reports these photos were already posted. Check the group; this post will not be retried.', 'photos_already_posted'],
+    ["You're at the limit for pending content in this group. Continuing with the remaining groups.", 'pending_group_limit'],
+    ['Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups.', 'invalid_post_parameter'],
+  ]) {
+    const parsed = parseLogMessage(`Group: Nairobi: ${message} (Code 1357006) · Item time 122s`);
+    assert.equal(parsed.key, key);
+    assert.equal(parsed.prefix, 'Group: Nairobi');
+    assert.equal(parsed.code, '1357006');
+    assert.equal(parsed.details, false);
+  }
+});
+
 test('result metadata and group names survive translation parsing', () => {
   const result = parseLogMessage('Posted successfully to Group: A & B 日本語. (Code 368) https://www.facebook.com/groups/123/posts/456/ · Item time 12s');
   assert.equal(result.key, 'published');

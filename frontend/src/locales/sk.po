@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Spracované skupiny"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Publikované"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Čaká na schválenie"
@@ -721,6 +723,8 @@ msgstr "Skopírovať odpoveď z Facebooku"
 msgid "Response copied"
 msgstr "Odpoveď skopírovaná"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Skopírované"
@@ -1864,6 +1868,7 @@ msgstr "(Kód {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Detaily ladenia"
@@ -2417,10 +2422,8 @@ msgstr "Názvy účtov nesmú byť adresy URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Prvý príspevok bol potvrdený. Publikovanie do zostávajúcich skupín sa zastavilo, pretože formátovaný text sa nepodarilo overiť."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Premenovať profil"
+#~ msgid "Rename profile"
+#~ msgstr "Premenovať profil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Farba<0/>"
 msgid "Appearance<0/>"
 msgstr "Vzhľad<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Zrušiť filtre"
@@ -2598,6 +2602,7 @@ msgstr "Zatiaľ žiadne obľúbené"
 msgid "Use the star beside a theme to save it here."
 msgstr "Hviezdičkou vedľa motívu ho uložíte sem."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Skúste iné vyhľadávanie alebo zrušte filtre."
@@ -4386,3 +4391,108 @@ msgstr "Začnite ukladať reklamy hneď teraz, aby boli pripravené na opätovn�
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Nehnuteľnosť"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Hľadať v protokoloch"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Hľadať skupiny, správy alebo chybové kódy…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrovať protokoly"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Všetky aktivity"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Chyby a upozornenia"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Chyby"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Upozornenia"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Nepotvrdené"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Kopírovať podrobnosti ladenia"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Žiadne zodpovedajúce záznamy"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "V tejto skupine ste dosiahli limit čakajúceho obsahu. Pokračujeme s ostatnými skupinami."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook tento príspevok odmietol pre neplatný parameter požiadavky. Pokračujeme s ostatnými skupinami."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika sa reštartuje kvôli inštalácii aktualizácie"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook hlási, že tieto fotky už boli zverejnené. Skontrolujte skupinu; tento príspevok nebude znova odoslaný."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Odstrániť uložené prihlásenie"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Nechajte prázdne na zachovanie uloženého hesla. Pri zmene používateľského mena zadajte nové heslo."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Prihlásenie na Facebook (voliteľné)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "V prípade potreby sa prihlásime automaticky. Dvojfaktorové alebo iné overenie dokončite v Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Používateľské meno (e-mail alebo telefón)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Heslo"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Uložené prihlasovacie údaje sú v tomto zariadení šifrované."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Upraviť profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Nepodarilo sa prečítať uložené prihlasovacie údaje Facebooku."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Nepodarilo sa uložiť prihlasovacie údaje Facebooku."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Zadajte používateľské meno aj heslo alebo nechajte obe polia prázdne."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Nie je možné pristúpiť k zabezpečenému úložisku prihlasovacích údajov. Odomknite systémovú kľúčenku a skúste to znova."

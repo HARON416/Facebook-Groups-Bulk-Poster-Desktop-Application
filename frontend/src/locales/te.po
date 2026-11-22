@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "ప్రాసెస్ అయిన సమూహాలు"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "ప్రకటన చేయబడింది"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "అనుమతి కోసం ఎదురుచూస్తోంది"
@@ -721,6 +723,8 @@ msgstr "ఫేస్‌బుక్ స్పందనను కాపీ చే
 msgid "Response copied"
 msgstr "స్పాందనాన్ని కాపీ చేశారు"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "కాపీ చేయబడింది"
@@ -1864,6 +1868,7 @@ msgstr "(కోడ్ {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "డీబగ్ వివరాలు"
@@ -2417,10 +2422,8 @@ msgstr "ఖాతా పేర్లు URLలు కాకూడదు"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "మొదటి పోస్ట్ నిర్ధారించబడింది. ఫార్మాట్ చేసిన వచనాన్ని ధృవీకరించలేకపోవడంతో మిగిలిన గ్రూపులకు పోస్ట్ చేయడం ఆపివేయబడింది."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "ప్రొఫైల్ పేరు మార్చండి"
+#~ msgid "Rename profile"
+#~ msgstr "ప్రొఫైల్ పేరు మార్చండి"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "రంగు<0/>"
 msgid "Appearance<0/>"
 msgstr "రూపం<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "ఫిల్టర్‌లను తొలగించు"
@@ -2598,6 +2602,7 @@ msgstr "ఇంకా ఇష్టమైనవి లేవు"
 msgid "Use the star beside a theme to save it here."
 msgstr "థీమ్‌ను ఇక్కడ సేవ్ చేయడానికి దాని పక్కన ఉన్న నక్షత్రాన్ని ఉపయోగించండి."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "మరో శోధన ప్రయత్నించండి లేదా ఫిల్టర్‌లను తొలగించండి."
@@ -4386,3 +4391,108 @@ msgstr "ఇప్పుడే ప్రకటనలను సేవ్ చేయ
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "ఇల్లు"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "లాగ్‌లను శోధించండి"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "గ్రూప్‌లు, సందేశాలు లేదా లోపం కోడ్‌లను శోధించండి…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "లాగ్‌లను ఫిల్టర్ చేయండి"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "అన్ని కార్యకలాపాలు"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "లోపాలు మరియు హెచ్చరికలు"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "లోపాలు"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "హెచ్చరికలు"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "నిర్ధారించబడలేదు"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "డీబగ్ వివరాలను కాపీ చేయండి"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "సరిపోలే లాగ్‌లు లేవు"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "ఈ గ్రూప్‌లో పెండింగ్ కంటెంట్ పరిమితిని చేరుకున్నారు. మిగిలిన గ్రూప్‌లతో కొనసాగుతోంది."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "చెల్లని అభ్యర్థన పరామితి కారణంగా Facebook ఈ పోస్ట్‌ను తిరస్కరించింది. మిగిలిన గ్రూప్‌లతో కొనసాగుతోంది."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "నవీకరణను ఇన్‌స్టాల్ చేయడానికి Postika పునఃప్రారంభమవుతోంది"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "ఈ ఫోటోలు ఇప్పటికే పోస్ట్ చేసినట్లు Facebook తెలియజేస్తోంది. గ్రూప్‌ను తనిఖీ చేయండి; ఈ పోస్ట్‌ను మళ్లీ పంపడానికి ప్రయత్నించదు."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "సేవ్ చేసిన లాగిన్‌ను తీసివేయండి"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "సేవ్ చేసిన పాస్‌వర్డ్‌ను ఉంచడానికి ఖాళీగా వదలండి. వినియోగదారు పేరు మార్చితే కొత్త పాస్‌వర్డ్ ఇవ్వండి."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook లాగిన్ (ఐచ్ఛికం)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "అవసరమైనప్పుడు స్వయంచాలకంగా లాగిన్ అవ్వండి. Chromeలో రెండు-దశల ప్రమాణీకరణ లేదా ధృవీకరణ పూర్తి చేయండి."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "వినియోగదారు పేరు (ఇమెయిల్ లేదా ఫోన్)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "పాస్‌వర్డ్"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "సేవ్ చేసిన లాగిన్ ఈ పరికరంలో గుప్తీకరించబడింది."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "ప్రొఫైల్‌ను సవరించండి"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "సేవ్ చేసిన Facebook లాగిన్‌ను చదవలేకపోయింది."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Facebook లాగిన్‌ను సేవ్ చేయలేకపోయింది."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "వినియోగదారు పేరు మరియు పాస్‌వర్డ్ రెండూ ఇవ్వండి లేదా రెండూ ఖాళీగా ఉంచండి."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "సురక్షిత ఆధారాల నిల్వను యాక్సెస్ చేయలేకపోయింది. సిస్టమ్ కీరింగ్‌ను అన్‌లాక్ చేసి మళ్లీ ప్రయత్నించండి."

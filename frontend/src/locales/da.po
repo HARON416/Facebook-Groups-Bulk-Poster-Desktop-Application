@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Behandlede grupper"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Offentliggjort"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Afventer godkendelse"
@@ -721,6 +723,8 @@ msgstr "Kopiér Facebook-svar"
 msgid "Response copied"
 msgstr "Svar kopieret"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Kopieret"
@@ -1864,6 +1868,7 @@ msgstr "(Kode {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Fejlretningsoplysninger"
@@ -2417,10 +2422,8 @@ msgstr "Kontonavne må ikke være URL-adresser"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Det første opslag er bekræftet. De resterende grupper blev stoppet, fordi den formaterede tekst ikke kunne bekræftes."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Omdøb profil"
+#~ msgid "Rename profile"
+#~ msgstr "Omdøb profil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Farve<0/>"
 msgid "Appearance<0/>"
 msgstr "Udseende<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Ryd filtre"
@@ -2598,6 +2602,7 @@ msgstr "Ingen favoritter endnu"
 msgid "Use the star beside a theme to save it here."
 msgstr "Brug stjernen ved siden af et tema for at gemme det her."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Prøv en anden søgning, eller ryd filtrene."
@@ -4386,3 +4391,108 @@ msgstr "Begynd at gemme annoncer nu, så de er klar til at genbruges, hver gang 
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Bolig"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Søg i logge"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Søg efter grupper, beskeder eller fejlkoder…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrer logge"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Al aktivitet"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Fejl og advarsler"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Fejl"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Advarsler"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Ubekræftet"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Kopiér fejlfindingsoplysninger"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Ingen matchende logposter"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Du har nået grænsen for afventende indhold i denne gruppe. Fortsætter med de resterende grupper."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook afviste dette opslag på grund af en ugyldig anmodningsparameter. Fortsætter med de resterende grupper."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika genstarter for at installere en opdatering"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook oplyser, at disse billeder allerede er slået op. Tjek gruppen; opslaget bliver ikke forsøgt igen."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Fjern gemt login"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Lad feltet være tomt for at beholde den gemte adgangskode. Indtast en ny adgangskode, hvis du ændrer brugernavnet."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook-login (valgfrit)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Log ind automatisk efter behov. Gennemfør 2FA eller bekræftelse i Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Brugernavn (e-mail eller telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Adgangskode"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Gemt login er krypteret på denne enhed."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Rediger profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Kunne ikke læse gemt Facebook-login."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Kunne ikke gemme Facebook-login."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Indtast både brugernavn og adgangskode, eller lad begge være tomme."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Kunne ikke få adgang til sikker opbevaring af loginoplysninger. Lås systemets nøglering op, og prøv igen."

@@ -22,6 +22,9 @@ const joinedGroupsURL = "https://web.facebook.com/groups/joins/?nav_source=tab&o
 type GroupsService struct {
 	updateGate               *sync.RWMutex
 	mu                       sync.Mutex
+	loginMu                  sync.Mutex
+	loginCredentials         func() (facebookCredentials, error)
+	loginAttempt             string
 	postMu                   sync.Mutex
 	postStatus               string
 	postRunMu                sync.Mutex
@@ -122,6 +125,7 @@ func (s *GroupsService) OpenJoinedGroups(ctx context.Context) error {
 	if _, err := page.Activate(); err != nil {
 		return fmt.Errorf("activate groups tab: %w", err)
 	}
+	s.tryFacebookLogin(ctx, page)
 	return nil
 }
 

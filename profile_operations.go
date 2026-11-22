@@ -153,6 +153,22 @@ func (m *ProfileService) GetPostingLogs(profileID string, page, pageSize int) (P
 	return s.GetPostingLogs(page, pageSize), nil
 }
 
+func (m *ProfileService) GetFilteredPostingLogs(profileID string, page, pageSize int, filter, query string) (PostingLogsPage, error) {
+	s, err := m.session(profileID)
+	if err != nil {
+		return PostingLogsPage{}, err
+	}
+	return s.GetFilteredPostingLogs(page, pageSize, filter, query), nil
+}
+
+func (m *ProfileService) CopyPostingDebugDetails(profileID string, runID uint64, logID int) error {
+	s, err := m.session(profileID)
+	if err != nil {
+		return err
+	}
+	return s.CopyPostingDebugDetails(runID, logID)
+}
+
 func (m *ProfileService) OpenPostingLogs(profileID string) error {
 	s, err := m.session(profileID)
 	if err != nil {

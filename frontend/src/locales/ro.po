@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Grupuri procesate"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Publicat"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Aștept aprobarea"
@@ -721,6 +723,8 @@ msgstr "Copiază răspunsul Facebook"
 msgid "Response copied"
 msgstr "Răspuns copiat"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Copiat"
@@ -1864,6 +1868,7 @@ msgstr "(Cod {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Detalii depanare"
@@ -2417,10 +2422,8 @@ msgstr "Numele conturilor nu pot fi adrese URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Prima postare a fost confirmată. Publicarea în grupurile rămase a fost oprită deoarece textul formatat nu a putut fi verificat."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Redenumește profilul"
+#~ msgid "Rename profile"
+#~ msgstr "Redenumește profilul"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Culoare<0/>"
 msgid "Appearance<0/>"
 msgstr "Aspect<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Șterge filtrele"
@@ -2598,6 +2602,7 @@ msgstr "Nicio temă favorită încă"
 msgid "Use the star beside a theme to save it here."
 msgstr "Folosește steaua de lângă o temă pentru a o salva aici."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Încearcă altă căutare sau șterge filtrele."
@@ -4386,3 +4391,108 @@ msgstr "Începeți să salvați anunțuri acum, astfel încât acestea să fie g
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Locuință"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Caută în jurnale"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Caută grupuri, mesaje sau coduri de eroare…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrează jurnalele"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Toată activitatea"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Erori și avertismente"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Erori"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Avertismente"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Neconfirmat"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Copiază detaliile de depanare"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Nicio înregistrare corespunzătoare"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Ai atins limita de conținut în așteptare în acest grup. Se continuă cu celelalte grupuri."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook a respins această postare din cauza unui parametru de cerere nevalid. Se continuă cu celelalte grupuri."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika repornește pentru a instala o actualizare"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook raportează că aceste fotografii au fost deja publicate. Verifică grupul; această postare nu va fi reîncercată."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Elimină autentificarea salvată"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Lasă necompletat pentru a păstra parola salvată. Introdu o parolă nouă dacă schimbi numele de utilizator."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Autentificare Facebook (opțională)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Autentificare automată la nevoie. Finalizează autentificarea în doi pași sau verificarea în Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Nume de utilizator (e-mail sau telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Parolă"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Datele de autentificare salvate sunt criptate pe acest dispozitiv."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Editează profilul"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Nu s-au putut citi datele de autentificare Facebook salvate."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Nu s-au putut salva datele de autentificare Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Introdu numele de utilizator și parola sau lasă ambele câmpuri necompletate."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Nu s-a putut accesa stocarea securizată a acreditărilor. Deblochează portcheiul sistemului și încearcă din nou."

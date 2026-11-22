@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
 
@@ -73,6 +74,65 @@ func TestFacebookLoginSelectorsIntegration(t *testing.T) {
 				t.Fatalf("state=%q, want=%q, error=%v", state, tc.want, err)
 			}
 		})
+	}
+	// The attached popup form can exist without a dialog wrapper or generated
+	// classes. Wait in the background until positive authenticated UI appears.
+	setLoginDOM := func(html string) {
+		t.Helper()
+		if _, err := service.page.Context(ctx).Eval(`html => { document.body.className = ''; document.body.innerHTML = html; }`, html); err != nil {
+			t.Fatal(err)
+		}
+	}
+	setLoginDOM(`<form id="login_popup_cta_form" action="https://web.facebook.com/login/device-based/regular/login/"><input name="email"><input name="pass" type="password"></form>`)
+	waitCtx, stopWait := context.WithCancel(ctx)
+	defer stopWait()
+	progress := make(chan struct{}, 1)
+	waiting := make(chan error, 1)
+	go func() {
+		waiting <- waitForFacebookLogin(waitCtx, service.page, func(string) {
+			select {
+			case progress <- struct{}{}:
+			default:
+			}
+		})
+	}()
+	select {
+	case <-progress:
+	case <-ctx.Done():
+		t.Fatal("login wait did not start")
+	}
+	select {
+	case err := <-waiting:
+		t.Fatal("login popup did not hold the queue", err)
+	default:
+	}
+	setLoginDOM(`<main>Loading</main>`)
+	select {
+	case err := <-waiting:
+		t.Fatal("removing the form alone resumed posting", err)
+	case <-time.After(600 * time.Millisecond):
+	}
+	setLoginDOM(facebookAccountNavigationFixture)
+	select {
+	case err := <-waiting:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("login did not resume automatically")
+	}
+	setLoginDOM(`<form id="login_popup_cta_form"></form>`)
+	cancelCtx, cancelWait := context.WithCancel(ctx)
+	cancelResult := make(chan error, 1)
+	go func() { cancelResult <- waitForFacebookLogin(cancelCtx, service.page, nil) }()
+	cancelWait()
+	select {
+	case err := <-cancelResult:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatal("stop was not respected", err)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("login wait ignored stop")
 	}
 	// A poll sees the login transition without a second Load groups click.
 	if _, err := service.page.Context(ctx).Eval(`() => { document.body.className = 'UIPage_LoggedIn'; document.body.innerHTML = ''; }`); err != nil {

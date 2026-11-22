@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "처리된 그룹"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "게시됨"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "승인 대기 중"
@@ -721,6 +723,8 @@ msgstr "페이스북 응답 복사"
 msgid "Response copied"
 msgstr "응답이 복사되었습니다"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "복사됨"
@@ -1864,6 +1868,7 @@ msgstr "(코드 {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "디버그 세부 정보"
@@ -2417,10 +2422,8 @@ msgstr "계정 이름은 URL일 수 없습니다"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "첫 게시물이 확인되었습니다. 서식이 적용된 텍스트를 확인할 수 없어 나머지 그룹의 게시가 중단되었습니다."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "프로필 이름 변경"
+#~ msgid "Rename profile"
+#~ msgstr "프로필 이름 변경"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "색상<0/>"
 msgid "Appearance<0/>"
 msgstr "화면 모드<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "필터 초기화"
@@ -2598,6 +2602,7 @@ msgstr "아직 즐겨찾기가 없습니다"
 msgid "Use the star beside a theme to save it here."
 msgstr "테마 옆의 별을 눌러 여기에 저장하세요."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "다른 검색어를 입력하거나 필터를 초기화하세요."
@@ -4386,3 +4391,108 @@ msgstr "지금 광고 저장을 시작하면 Marketplace에 게시할 때마다 
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "주택"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "로그 검색"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "그룹, 메시지 또는 오류 코드 검색…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "로그 필터"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "모든 활동"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "오류 및 경고"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "오류"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "경고"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "확인되지 않음"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "디버그 세부 정보 복사"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "일치하는 로그 없음"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "이 그룹의 승인 대기 콘텐츠 한도에 도달했습니다. 나머지 그룹으로 계속 진행합니다."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "잘못된 요청 매개변수로 인해 Facebook이 이 게시물을 거부했습니다. 나머지 그룹으로 계속 진행합니다."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "업데이트를 설치하기 위해 Postika를 다시 시작합니다"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook에서 이 사진들이 이미 게시되었다고 알렸습니다. 그룹을 확인하세요. 이 게시물은 다시 시도하지 않습니다."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "저장된 로그인 삭제"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "저장된 비밀번호를 유지하려면 비워 두세요. 사용자 이름을 바꾸면 새 비밀번호를 입력하세요."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook 로그인 (선택 사항)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "필요할 때 자동으로 로그인합니다. Chrome에서 2단계 인증 또는 확인을 완료하세요."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "사용자 이름 (이메일 또는 전화번호)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "비밀번호"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "저장된 로그인 정보는 이 기기에서 암호화됩니다."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "프로필 편집"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "저장된 Facebook 로그인 정보를 읽을 수 없습니다."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Facebook 로그인 정보를 저장할 수 없습니다."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "사용자 이름과 비밀번호를 모두 입력하거나 둘 다 비워 두세요."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "보안 자격 증명 저장소에 접근할 수 없습니다. 시스템 키링의 잠금을 해제하고 다시 시도하세요."

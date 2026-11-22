@@ -9,6 +9,14 @@
     const [a = '', b = '', c = '', d = ''] = args;
     let translated: string;
     switch (key) {
+      case 'login_read': translated = /* @wc-include */ 'Could not read saved Facebook login.'; break;
+      case 'login_save': translated = /* @wc-include */ 'Could not save Facebook login.'; break;
+      case 'login_pair': translated = /* @wc-include */ 'Enter both username and password, or leave both blank.'; break;
+      case 'login_keyring': translated = /* @wc-include */ 'Could not access secure credential storage. Unlock your system keyring and try again.'; break;
+      case 'photos_already_posted': translated = /* @wc-include */ 'Facebook reports these photos were already posted. Check the group; this post will not be retried.'; break;
+      case 'update_restarting': translated = /* @wc-include */ 'Postika is restarting to install an update'; break;
+      case 'pending_group_limit': translated = /* @wc-include */ "You're at the limit for pending content in this group. Continuing with the remaining groups."; break;
+      case 'invalid_post_parameter': translated = /* @wc-include */ 'Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups.'; break;
       case 'groups_wait': translated = /* @wc-include */ 'Waiting for the groups request…'; break;
       case 'groups_captured': translated = /* @wc-include */ 'Groups request captured. Waiting for the page to finish loading…'; break;
       case 'groups_loading': translated = /* @wc-include */ 'Browser closed. Loading your groups…'; break;

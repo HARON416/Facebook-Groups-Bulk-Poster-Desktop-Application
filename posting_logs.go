@@ -31,6 +31,12 @@ type PostingLogsPage struct {
 	Status   PostingStatus `json:"status"`
 }
 
+// These adapters also work in obfuscated desktop builds.
+func init() {
+	application.RegisterBindingMethodID((*ProfileService).GetFilteredPostingLogs, 4192867160)
+	application.RegisterBindingMethodID((*ProfileService).CopyPostingDebugDetails, 3582277494)
+}
+
 // Raw response bodies stay in Go and are copied only on an explicit click.
 // Polling the logs never serializes request headers, cookies or response bodies.
 func (s *GroupsService) appendPostingLogLocked(level, message string) {
@@ -121,6 +127,11 @@ func (s *GroupsService) postingActiveLocked() bool {
 	return s.postingCancel != nil && (s.posting.State == "scheduled" || s.posting.State == "posting" || s.posting.State == "pausing" || s.posting.State == "paused" || s.posting.State == "stopping")
 }
 func (s *GroupsService) GetPostingLogs(page, pageSize int) PostingLogsPage {
+	return s.GetFilteredPostingLogs(page, pageSize, "all", "")
+}
+
+// Filter the entire run before pagination; IDs still address the original log.
+func (s *GroupsService) GetFilteredPostingLogs(page, pageSize int, filter, query string) PostingLogsPage {
 	s.postMu.Lock()
 	defer s.postMu.Unlock()
 	if pageSize < 1 {
@@ -129,7 +140,18 @@ func (s *GroupsService) GetPostingLogs(page, pageSize int) PostingLogsPage {
 	if pageSize > 100 {
 		pageSize = 100
 	}
-	total := len(s.postingLogs)
+	query = strings.ToLower(strings.TrimSpace(query))
+	entries := make([]PostingLog, 0, len(s.postingLogs))
+	for _, entry := range s.postingLogs {
+		match := filter == "" || filter == "all" || filter == entry.Level || filter == entry.Outcome
+		if filter == "issues" {
+			match = entry.Level == "error" || entry.Level == "warning"
+		}
+		if match && (query == "" || strings.Contains(strings.ToLower(entry.Message+" "+entry.Diagnostic), query)) {
+			entries = append(entries, entry)
+		}
+	}
+	total := len(entries)
 	last := (total + pageSize - 1) / pageSize
 	if last < 1 {
 		last = 1
@@ -145,7 +167,38 @@ func (s *GroupsService) GetPostingLogs(page, pageSize int) PostingLogsPage {
 	if end > total {
 		end = total
 	}
-	return PostingLogsPage{RunID: s.postingRunID, Page: page, PageSize: pageSize, Total: total, Entries: append([]PostingLog{}, s.postingLogs[start:end]...), Status: s.postingStatusLocked()}
+	return PostingLogsPage{RunID: s.postingRunID, Page: page, PageSize: pageSize, Total: total, Entries: append([]PostingLog{}, entries[start:end]...), Status: s.postingStatusLocked()}
+}
+
+func (s *GroupsService) postingDebugDetails(runID uint64, logID int) (string, error) {
+	s.postMu.Lock()
+	defer s.postMu.Unlock()
+	if runID != s.postingRunID || logID < 1 || logID > len(s.postingLogs) {
+		return "", errors.New("This response is no longer available for the current run")
+	}
+	entry := s.postingLogs[logID-1]
+	parts := []string{entry.Timestamp, strings.ToUpper(entry.Level), entry.Message}
+	if entry.Outcome != "" {
+		parts = append(parts, "Outcome: "+entry.Outcome)
+	}
+	if entry.Diagnostic != "" {
+		parts = append(parts, entry.Diagnostic)
+	}
+	return strings.Join(parts, "\n"), nil
+}
+
+func (s *GroupsService) CopyPostingDebugDetails(runID uint64, logID int) error {
+	details, err := s.postingDebugDetails(runID, logID)
+	if err != nil {
+		return err
+	}
+	if s.app == nil {
+		return errors.New("The desktop clipboard is not ready")
+	}
+	if !s.app.Clipboard.SetText(details) {
+		return errors.New("Could not copy the Facebook response to the clipboard")
+	}
+	return nil
 }
 
 // All accounts share one retained viewer; serialize creation across sessions.

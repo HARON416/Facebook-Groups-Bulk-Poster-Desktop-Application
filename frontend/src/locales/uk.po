@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Оброблені групи"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Опубліковано"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Очікує схвалення"
@@ -721,6 +723,8 @@ msgstr "Скопіювати відповідь Facebook"
 msgid "Response copied"
 msgstr "Відповідь скопійована"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Скопійовано"
@@ -1864,6 +1868,7 @@ msgstr "(Код {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Деталі налагодження"
@@ -2417,10 +2422,8 @@ msgstr "Назви облікових записів не можуть бути 
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Першу публікацію підтверджено. Публікацію в решті груп зупинено, оскільки не вдалося перевірити форматований текст."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Перейменувати профіль"
+#~ msgid "Rename profile"
+#~ msgstr "Перейменувати профіль"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Колір<0/>"
 msgid "Appearance<0/>"
 msgstr "Оформлення<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Скинути фільтри"
@@ -2598,6 +2602,7 @@ msgstr "Поки немає обраних тем"
 msgid "Use the star beside a theme to save it here."
 msgstr "Натисніть зірочку поруч із темою, щоб зберегти її тут."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Спробуйте інший запит або скиньте фільтри."
@@ -4386,3 +4391,108 @@ msgstr "Почніть зберігати оголошення зараз, що�
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Житло"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Пошук у журналі"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Пошук груп, повідомлень або кодів помилок…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Фільтр журналу"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Усі події"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Помилки й попередження"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Помилки"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Попередження"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Не підтверджено"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Копіювати дані налагодження"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Немає відповідних записів"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Досягнуто ліміту вмісту, що очікує на схвалення в цій групі. Продовжуємо з рештою груп."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook відхилив цю публікацію через недійсний параметр запиту. Продовжуємо з рештою груп."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika перезапускається для встановлення оновлення"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook повідомляє, що ці фотографії вже опубліковано. Перевірте групу; повторного надсилання цієї публікації не буде."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Видалити збережені дані входу"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Залиште порожнім, щоб зберегти поточний пароль. Якщо змінюєте ім’я користувача, введіть новий пароль."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Вхід у Facebook (необов’язково)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Автоматичний вхід за потреби. Пройдіть двофакторну автентифікацію або перевірку в Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Ім’я користувача (пошта або телефон)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Пароль"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Збережені дані входу шифруються на цьому пристрої."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Редагувати профіль"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Не вдалося прочитати збережені дані входу у Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Не вдалося зберегти дані входу у Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Введіть ім’я користувача й пароль або залиште обидва поля порожніми."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Не вдалося отримати доступ до захищеного сховища облікових даних. Розблокуйте системну в’язку ключів і повторіть спробу."

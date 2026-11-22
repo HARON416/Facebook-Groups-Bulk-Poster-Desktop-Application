@@ -1,0 +1,55 @@
+{
+  "version": "0.1.21",
+  "date": "2026-11-11",
+  "notes": [],
+  "downloads": [
+    {
+      "os": "windows",
+      "name": "Windows installer",
+      "detail": "Windows x64 (.exe)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-windows-amd64-installer.exe"
+    },
+    {
+      "os": "windows",
+      "name": "Windows portable",
+      "detail": "Windows x64 (.zip)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-windows-amd64-portable.zip"
+    },
+    {
+      "os": "macos",
+      "name": "Apple Silicon",
+      "detail": "M-series Macs (.app.zip)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-darwin-arm64.app.zip"
+    },
+    {
+      "os": "macos",
+      "name": "Intel Mac",
+      "detail": "Intel Macs (.app.zip)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-darwin-amd64.app.zip"
+    },
+    {
+      "os": "linux",
+      "name": "AppImage",
+      "detail": "Linux x64 (portable)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-linux-amd64.AppImage"
+    },
+    {
+      "os": "linux",
+      "name": "Debian / Ubuntu",
+      "detail": "Linux x64 (.deb)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-linux-amd64.deb"
+    },
+    {
+      "os": "linux",
+      "name": "Fedora / RPM",
+      "detail": "Linux x64 (.rpm)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-linux-amd64.rpm"
+    },
+    {
+      "os": "linux",
+      "name": "Arch Linux",
+      "detail": "Linux x64 (.pkg.tar.zst)",
+      "url": "https://postika-desktop-application.b-cdn.net/downloads/0.1.21/postika-0.1.21-linux-amd64.pkg.tar.zst"
+    }
+  ]
+}

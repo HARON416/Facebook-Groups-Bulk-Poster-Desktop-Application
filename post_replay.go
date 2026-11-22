@@ -20,6 +20,8 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
+	"time"
 
 	"github.com/go-rod/rod/lib/proto"
 )
@@ -64,7 +66,24 @@ func randomPostID() string {
 	if _, err := rand.Read(b[:]); err != nil {
 		panic(err)
 	}
-	return hex.EncodeToString(b[:])
+	b[6] = b[6]&0x0f | 0x40
+	b[8] = b[8]&0x3f | 0x80
+	encoded := hex.EncodeToString(b[:])
+	return encoded[:8] + "-" + encoded[8:12] + "-" + encoded[12:16] + "-" + encoded[16:20] + "-" + encoded[20:]
+}
+
+var lastPostMutationID atomic.Int64
+
+// Match the extension's decimal timestamp IDs, while keeping IDs distinct when
+// requests are prepared in the same millisecond. Retries reuse the built form.
+func nextPostMutationID() string {
+	for {
+		previous := lastPostMutationID.Load()
+		next := max(time.Now().UnixMilli(), previous+1)
+		if lastPostMutationID.CompareAndSwap(previous, next) {
+			return strconv.FormatInt(next, 10)
+		}
+	}
 }
 func cloneForm(form url.Values) url.Values {
 	copy := make(url.Values, len(form))
@@ -122,7 +141,7 @@ func buildReplayPostWithRewrite(raw, body, group string, photos []string, allowR
 	if logging := record(input["logging"]); logging != nil {
 		logging["composer_session_id"] = randomPostID()
 	}
-	input["client_mutation_id"] = randomPostID()
+	input["client_mutation_id"] = nextPostMutationID()
 	encoded, err := json.Marshal(variables)
 	if err != nil {
 		return nil, err
@@ -220,7 +239,7 @@ func (replay *postReplay) sendOnce(ctx context.Context, endpoint string, headers
 		return nil, 0, errors.New("Invalid captured endpoint")
 	}
 	if cookieUser(cookieHeader(replay.client.Jar.Cookies(u)).Get("Cookie")) != replay.user {
-		return nil, 0, errors.New("The active Facebook profile changed or expired")
+		return nil, 0, errFacebookSessionExpired
 	}
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {
@@ -245,6 +264,11 @@ func (replay *postReplay) sendOnce(ctx context.Context, endpoint string, headers
 		return nil, status, &retryableReplayError{fmt.Errorf("The connection failed; Facebook may have received the request: %w", err)}
 	}
 	defer response.Body.Close()
+	if response.StatusCode >= 300 && response.StatusCode < 400 {
+		if target, locationErr := response.Location(); locationErr == nil && facebookLoginRedirect(target) {
+			return nil, response.StatusCode, errFacebookSessionExpired
+		}
+	}
 	data, err := io.ReadAll(io.LimitReader(response.Body, 16*1024*1024+1))
 	if len(data) > 16*1024*1024 {
 		return data[:16*1024*1024], response.StatusCode, &retryableReplayError{errors.New("Facebook's confirmation exceeded the 16 MiB response limit; retained response is truncated")}
@@ -253,7 +277,7 @@ func (replay *postReplay) sendOnce(ctx context.Context, endpoint string, headers
 		return data, response.StatusCode, &retryableReplayError{fmt.Errorf("Could not read Facebook's confirmation; retained response is incomplete: %w", err)}
 	}
 	if cookieUser(cookieHeader(replay.client.Jar.Cookies(u)).Get("Cookie")) != replay.user {
-		return data, response.StatusCode, errors.New("The active Facebook profile changed or expired")
+		return data, response.StatusCode, errFacebookSessionExpired
 	}
 	return data, response.StatusCode, nil
 }
@@ -309,7 +333,7 @@ func (replay *postReplay) create(ctx context.Context, body string, photos []stri
 	}
 	replay.nextRequest(form)
 	response, status, err := replay.sendAttempts(ctx, replay.post.URL, replay.post.Headers, []byte(form.Encode()), 0, func(body []byte, status int) bool {
-		return parsePostResponseForGroup(body, status, groupID).State == "unknown"
+		return needsPostConfirmationRetry(parsePostResponseForGroup(body, status, groupID))
 	})
 	if err != nil {
 		return replayRequestFailure("unknown", "The post could not be confirmed. Check Facebook before trying again.", "Post request", response, status, err)
@@ -326,6 +350,11 @@ func replayRequestFailure(state, message, phase string, body []byte, status int,
 		State: state, Message: message, stop: true, response: string(body),
 		diagnostic: fmt.Sprintf("%s failed: %s · %d response bytes retained · %v", phase, responseStatus, len(body), err),
 	}
+	// A cookie change after sending a create request is not proof of rejection.
+	// Only recover submissions that failed before sending, redirected to login,
+	// or received an explicit login error; retain uncertain posts in the ledger.
+	outcome.sessionExpired = errors.Is(err, errFacebookSessionExpired) &&
+		(status == 0 || status >= 300 && status < 400 || parsePostResponse(body, status).sessionExpired)
 	var exhausted *replayRetriesExhausted
 	if errors.As(err, &exhausted) {
 		outcome.State = "failed"

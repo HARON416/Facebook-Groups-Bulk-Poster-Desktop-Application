@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Obrađene grupe"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Objavljeno"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Čeka odobrenje"
@@ -721,6 +723,8 @@ msgstr "Kopiraj odgovor s Facebooka"
 msgid "Response copied"
 msgstr "Odgovor kopiran"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Kopirano"
@@ -1864,6 +1868,7 @@ msgstr "(Kod {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Pojedinosti o otklanjanju pogrešaka"
@@ -2417,10 +2422,8 @@ msgstr "Nazivi računa ne mogu biti URL-ovi"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Prva objava je potvrđena. Objavljivanje u preostalim grupama zaustavljeno je jer oblikovani tekst nije bilo moguće provjeriti."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Preimenuj profil"
+#~ msgid "Rename profile"
+#~ msgstr "Preimenuj profil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Boja<0/>"
 msgid "Appearance<0/>"
 msgstr "Izgled<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Očisti filtre"
@@ -2598,6 +2602,7 @@ msgstr "Još nema favorita"
 msgid "Use the star beside a theme to save it here."
 msgstr "Zvjezdicom pokraj teme spremite je ovdje."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Pokušajte drugu pretragu ili očistite filtre."
@@ -4386,3 +4391,108 @@ msgstr "Počnite spremati oglase sada kako bi bili spremni za ponovnu upotrebu k
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Nekretnina"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Pretraži zapisnike"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Pretraži grupe, poruke ili kodove pogrešaka…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtriraj zapisnike"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Sve aktivnosti"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Pogreške i upozorenja"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Pogreške"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Upozorenja"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Nepotvrđeno"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Kopiraj podatke za otklanjanje pogrešaka"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Nema odgovarajućih zapisa"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Dosegnuli ste ograničenje sadržaja na čekanju u ovoj grupi. Nastavljamo s preostalim grupama."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook je odbio ovu objavu zbog nevaljanog parametra zahtjeva. Nastavljamo s preostalim grupama."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika se ponovno pokreće radi instalacije ažuriranja"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook javlja da su ove fotografije već objavljene. Provjerite grupu; ova se objava neće ponovno slati."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Ukloni spremljenu prijavu"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Ostavite prazno za zadržavanje spremljene lozinke. Unesite novu lozinku ako mijenjate korisničko ime."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Prijava na Facebook (neobavezno)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Automatska prijava po potrebi. Dovršite dvofaktorsku autentifikaciju ili provjeru u Chromeu."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Korisničko ime (e-pošta ili telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Lozinka"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Spremljeni podaci za prijavu šifrirani su na ovom uređaju."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Uredi profil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Nije moguće pročitati spremljenu prijavu na Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Nije moguće spremiti prijavu na Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Unesite korisničko ime i lozinku ili ostavite oba polja prazna."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Nije moguće pristupiti sigurnoj pohrani vjerodajnica. Otključajte sistemski privjesak ključeva i pokušajte ponovno."

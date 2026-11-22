@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Grupos procesados"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Publicado"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Esperando aprobación"
@@ -721,6 +723,8 @@ msgstr "Copiar respuesta de Facebook"
 msgid "Response copied"
 msgstr "Respuesta copiada"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Copiado"
@@ -1864,6 +1868,7 @@ msgstr "(Código {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Detalles de depuración"
@@ -2417,10 +2422,8 @@ msgstr "Los nombres de cuenta no pueden ser URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Primera publicación confirmada. Se detuvieron los grupos restantes porque no se pudo verificar el texto con formato."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Cambiar nombre del perfil"
+#~ msgid "Rename profile"
+#~ msgstr "Cambiar nombre del perfil"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Color<0/>"
 msgid "Appearance<0/>"
 msgstr "Apariencia<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Borrar filtros"
@@ -2598,6 +2602,7 @@ msgstr "Aún no hay favoritos"
 msgid "Use the star beside a theme to save it here."
 msgstr "Usa la estrella junto a un tema para guardarlo aquí."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Prueba otra búsqueda o borra los filtros."
@@ -4386,3 +4391,108 @@ msgstr "Comience a guardar anuncios ahora para que estén listos para reutilizar
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Vivienda"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Buscar en los registros"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Buscar grupos, mensajes o códigos de error…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filtrar registros"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Toda la actividad"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Errores y advertencias"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Errores"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Advertencias"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Sin confirmar"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Copiar detalles de depuración"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "No hay registros coincidentes"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Has alcanzado el límite de contenido pendiente en este grupo. Se continuará con los demás grupos."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook rechazó esta publicación porque un parámetro de la solicitud no era válido. Se continuará con los demás grupos."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika se está reiniciando para instalar una actualización"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook indica que estas fotos ya se publicaron. Revisa el grupo; no se volverá a intentar esta publicación."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Eliminar inicio de sesión guardado"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Déjalo en blanco para conservar la contraseña guardada. Introduce una contraseña nueva si cambias el usuario."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Inicio de sesión de Facebook (opcional)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Inicia sesión automáticamente cuando sea necesario. Completa la autenticación en dos pasos o la verificación en Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Usuario (correo o teléfono)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "El inicio de sesión guardado se cifra en este dispositivo."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Editar perfil"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "No se pudo leer el inicio de sesión de Facebook guardado."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "No se pudo guardar el inicio de sesión de Facebook."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Introduce usuario y contraseña, o deja ambos en blanco."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "No se pudo acceder al almacenamiento seguro de credenciales. Desbloquea el llavero del sistema y vuelve a intentarlo."

@@ -4,7 +4,7 @@ const exact = messages as Record<string, string>;
 type ParsedLog = { key: string; args: string[]; prefix: string; code: string; url: string; details: boolean };
 const summarized = new Set(['facebook_fetch_error', 'facebook_photo_error', 'facebook_capture_error', 'groups_error', 'accounts_error']);
 const patterns: [string, RegExp][] = [
-  ['accounts_error', /^read account profiles: [\s\S]+$/],
+  ['accounts_error', /^(?:read account profiles|delete account data): [\s\S]+$/],
   ['post_uncertain', /^(?:The connection failed; Facebook may have received the request|Could not read Facebook's confirmation; retained response is incomplete): [\s\S]+$/],
   ['groups_progress', /^Loaded (\d+) groups…$/],
   ['groups_restored', /^Restored (\d+) saved groups\. Load groups to refresh the list\.$/],

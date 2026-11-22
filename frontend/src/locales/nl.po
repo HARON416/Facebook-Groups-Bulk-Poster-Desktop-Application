@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Verwerkte groepen"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Gepubliceerd"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "In afwachting van goedkeuring"
@@ -721,6 +723,8 @@ msgstr "Kopieer Facebook-reactie"
 msgid "Response copied"
 msgstr "Reactie gekopieerd"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Gekopieerd"
@@ -1864,6 +1868,7 @@ msgstr "(Code {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Debuggegevens"
@@ -2417,10 +2422,8 @@ msgstr "Accountnamen mogen geen URL’s zijn"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Het eerste bericht is bevestigd. Het plaatsen in de overige groepen is gestopt omdat de opgemaakte tekst niet kon worden gecontroleerd."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Profiel hernoemen"
+#~ msgid "Rename profile"
+#~ msgstr "Profiel hernoemen"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Kleur<0/>"
 msgid "Appearance<0/>"
 msgstr "Weergave<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Filters wissen"
@@ -2598,6 +2602,7 @@ msgstr "Nog geen favorieten"
 msgid "Use the star beside a theme to save it here."
 msgstr "Gebruik de ster naast een thema om het hier op te slaan."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Probeer een andere zoekopdracht of wis de filters."
@@ -4386,3 +4391,108 @@ msgstr "Begin nu met het opslaan van advertenties, zodat u ze opnieuw kunt gebru
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Woning"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Logboeken doorzoeken"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Zoek groepen, berichten of foutcodes…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Logboeken filteren"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Alle activiteit"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Fouten en waarschuwingen"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Fouten"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Waarschuwingen"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Onbevestigd"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Foutopsporingsdetails kopiëren"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Geen overeenkomende logregels"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Je hebt de limiet voor wachtende inhoud in deze groep bereikt. Doorgaan met de overige groepen."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook heeft dit bericht geweigerd vanwege een ongeldige aanvraagparameter. Doorgaan met de overige groepen."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika wordt opnieuw gestart om een update te installeren"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook meldt dat deze foto’s al zijn geplaatst. Controleer de groep; dit bericht wordt niet opnieuw verzonden."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Opgeslagen aanmelding verwijderen"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Laat leeg om het opgeslagen wachtwoord te behouden. Voer een nieuw wachtwoord in als je de gebruikersnaam wijzigt."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook-aanmelding (optioneel)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Meld automatisch aan wanneer nodig. Voltooi 2FA of verificatie in Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Gebruikersnaam (e-mail of telefoon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "De opgeslagen aanmelding wordt op dit apparaat versleuteld."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Profiel bewerken"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "De opgeslagen Facebook-aanmelding kon niet worden gelezen."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "De Facebook-aanmelding kon niet worden opgeslagen."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Voer gebruikersnaam en wachtwoord in, of laat beide leeg."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Geen toegang tot de veilige opslag van aanmeldgegevens. Ontgrendel de systeemsleutelbos en probeer opnieuw."

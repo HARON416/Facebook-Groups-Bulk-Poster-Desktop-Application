@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { closeSync, createReadStream, existsSync, openSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { getDefaultAutoSelectFamilyAttemptTimeout, setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { releaseVersion } from './package-release.mjs';
 import { prunePreviousReleases, verifyFlatRelease } from './flatten-release.mjs';
@@ -21,6 +22,10 @@ export function bunnyConfig(env = process.env) {
 }
 
 export function bunnyClient(config, { request = fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)) } = {}) {
+  // Node's short default can abandon a working IPv4 address before connecting,
+  // then fail on an unreachable IPv6 address. Allow slower CDN/storage routes
+  // without forcing an address family or reducing a caller's longer timeout.
+  setDefaultAutoSelectFamilyAttemptTimeout(Math.max(3000, getDefaultAutoSelectFamilyAttemptTimeout()));
   const storageURL = path => `https://${config.host}/${config.zone}/${path}`;
   async function discard(response) {
     try { await response.body?.cancel(); }
@@ -48,7 +53,7 @@ export function bunnyClient(config, { request = fetch, sleep = ms => new Promise
           await discard(response);
         } else return response;
       } catch (error) {
-        if (attempt === 2) throw new Error(`Network request failed for ${target} after 3 attempts (${networkCodes(error)}). Check DNS/network access and retry; credentials have not been logged.`);
+        if (attempt === 2) throw new Error(`Network request failed for ${target} after 3 attempts (${networkCodes(error)}). Check DNS/network access and retry; credentials have not been logged.`, { cause: error });
       } finally {
         if (typeof options.body?.destroy === 'function') options.body.destroy();
       }
@@ -84,9 +89,13 @@ export function bunnyClient(config, { request = fetch, sleep = ms => new Promise
   async function verifyPublic(file, path, feed = false) {
     const expected = createHash('sha256').update(readFileSync(file)).digest('hex');
     let reason = '';
+    let connectionFailure = false;
     for (let attempt = 0; attempt < 5; attempt++) {
+      let receivedResponse = false;
       try {
         const response = await send(`${cdnOrigin}/${path}`, { headers: { 'Cache-Control': 'no-cache' } }, path);
+        receivedResponse = true;
+        connectionFailure = false;
         if (response.ok) {
           // Start a fresh hash after every interrupted response body.
           const hash = createHash('sha256');
@@ -100,11 +109,13 @@ export function bunnyClient(config, { request = fetch, sleep = ms => new Promise
           await discard(response);
         }
       } catch (error) {
-        reason = `interrupted download (${networkCodes(error)})`;
+        connectionFailure = !receivedResponse;
+        reason = `${receivedResponse ? 'interrupted download' : 'connection failed'} (${networkCodes(error)})`;
       }
       if (attempt < 4) await sleep(1000 * (attempt + 1));
     }
-    throw new Error(`Public verification failed for ${path}: ${reason}. Check CDN replication/cache rules, then retry publication of this same version.`);
+    const hint = connectionFailure ? 'Check DNS/network connectivity to the public CDN' : 'Check CDN replication/cache rules';
+    throw new Error(`Public verification failed for ${path}: ${reason}. ${hint}, then retry publication of this same version.`);
   }
   return { getStorage, upload, verifyPublic, deleteRelease };
 }

@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Feldolgozott csoportok"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Közzétéve"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Jóváhagyásra vár"
@@ -721,6 +723,8 @@ msgstr "Facebook válasz másolása"
 msgid "Response copied"
 msgstr "Válasz másolva"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Másolva"
@@ -1864,6 +1868,7 @@ msgstr "(Kód {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Hibakeresési részletek"
@@ -2417,10 +2422,8 @@ msgstr "A fióknevek nem lehetnek URL-címek"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "Az első bejegyzés megerősítve. A többi csoportban a közzététel leállt, mert a formázott szöveget nem sikerült ellenőrizni."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Profil átnevezése"
+#~ msgid "Rename profile"
+#~ msgstr "Profil átnevezése"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Szín<0/>"
 msgid "Appearance<0/>"
 msgstr "Megjelenés<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Szűrők törlése"
@@ -2598,6 +2602,7 @@ msgstr "Még nincsenek kedvencek"
 msgid "Use the star beside a theme to save it here."
 msgstr "A téma melletti csillaggal mentheted ide."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Próbálj más keresést, vagy töröld a szűrőket."
@@ -4386,3 +4391,108 @@ msgstr "Kezdje el menteni a hirdetéseket most, hogy készen álljon az újrafel
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Ingatlan"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Keresés a naplókban"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Csoportok, üzenetek vagy hibakódok keresése…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Naplók szűrése"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "Minden tevékenység"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Hibák és figyelmeztetések"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Hibák"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Figyelmeztetések"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Nincs megerősítve"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Hibakeresési adatok másolása"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "Nincs megfelelő naplóbejegyzés"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "Elérted a függőben lévő tartalmak korlátját ebben a csoportban. Folytatás a többi csoporttal."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "A Facebook érvénytelen kérésparaméter miatt elutasította ezt a bejegyzést. Folytatás a többi csoporttal."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "A Postika újraindul egy frissítés telepítéséhez"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "A Facebook szerint ezeket a fotókat már közzétették. Ellenőrizd a csoportot; ezt a bejegyzést nem küldjük el újra."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Mentett bejelentkezés törlése"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Hagyd üresen a mentett jelszó megtartásához. Új felhasználónévhez adj meg új jelszót."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook-bejelentkezés (nem kötelező)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Automatikus bejelentkezés szükség esetén. A kétlépcsős vagy egyéb ellenőrzést a Chrome-ban végezd el."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Felhasználónév (e-mail vagy telefon)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Jelszó"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "A mentett bejelentkezési adatok titkosítva vannak ezen az eszközön."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Profil szerkesztése"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "A mentett Facebook-bejelentkezés nem olvasható."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "A Facebook-bejelentkezés nem menthető."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Add meg a felhasználónevet és a jelszót, vagy hagyd mindkettőt üresen."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "A biztonságos hitelesítőadat-tároló nem érhető el. Oldd fel a rendszer kulcstartóját, és próbáld újra."

@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "קבוצות שטופלו"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "פורסמו"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "ממתינים לאישור"
@@ -721,6 +723,8 @@ msgstr "העתקת תגובת פייסבוק"
 msgid "Response copied"
 msgstr "התגובה הועתקה"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "הועתק"
@@ -1864,6 +1868,7 @@ msgstr " (קוד {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "פרטי אבחון"
@@ -2417,10 +2422,8 @@ msgstr "שמות חשבונות אינם יכולים להיות כתובות UR
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "הפוסט הראשון אושר. הפרסום בקבוצות הנותרות נעצר כי לא ניתן היה לאמת את הטקסט המעוצב."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "שינוי שם הפרופיל"
+#~ msgid "Rename profile"
+#~ msgstr "שינוי שם הפרופיל"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "צבע<0/>"
 msgid "Appearance<0/>"
 msgstr "מראה<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "ניקוי מסננים"
@@ -2598,6 +2602,7 @@ msgstr "עדיין אין מועדפים"
 msgid "Use the star beside a theme to save it here."
 msgstr "השתמשו בכוכב שליד ערכת נושא כדי לשמור אותה כאן."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "נסו חיפוש אחר או נקו את המסננים."
@@ -4386,3 +4391,108 @@ msgstr "התחל לשמור מודעות עכשיו כדי שהן יהיו מו�
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "נכס"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "חיפוש ביומנים"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "חיפוש קבוצות, הודעות או קודי שגיאה…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "סינון יומנים"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "כל הפעילות"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "שגיאות ואזהרות"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "שגיאות"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "אזהרות"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "לא אושר"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "העתקת פרטי ניפוי באגים"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "אין רשומות תואמות"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "הגעת למגבלת התוכן הממתין בקבוצה זו. ממשיכים לקבוצות הנותרות."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "פייסבוק דחתה את הפוסט הזה עקב פרמטר בקשה לא תקין. ממשיכים לקבוצות הנותרות."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika מופעלת מחדש להתקנת עדכון"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "פייסבוק מדווחת שהתמונות האלה כבר פורסמו. יש לבדוק בקבוצה; לא ייעשה ניסיון נוסף לשלוח את הפוסט הזה."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "הסרת פרטי כניסה שמורים"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "יש להשאיר ריק כדי לשמור את הסיסמה הקיימת. אם משנים את שם המשתמש, יש להזין סיסמה חדשה."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "כניסה לפייסבוק (אופציונלי)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "כניסה אוטומטית בעת הצורך. יש להשלים אימות דו-שלבי או בדיקה ב-Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "שם משתמש (דוא״ל או טלפון)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "סיסמה"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "פרטי הכניסה השמורים מוצפנים במכשיר הזה."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "עריכת פרופיל"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "לא ניתן לקרוא את פרטי הכניסה השמורים לפייסבוק."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "לא ניתן לשמור את פרטי הכניסה לפייסבוק."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "יש להזין שם משתמש וסיסמה או להשאיר את שני השדות ריקים."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "לא ניתן לגשת לאחסון המאובטח של פרטי הכניסה. יש לפתוח את נעילת צרור המפתחות של המערכת ולנסות שוב."

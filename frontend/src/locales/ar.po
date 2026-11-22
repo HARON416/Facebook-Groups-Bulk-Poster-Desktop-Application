@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "المجموعات المعالجة"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "منشور"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "بانتظار الموافقة"
@@ -721,6 +723,8 @@ msgstr "نسخ رد فيسبوك"
 msgid "Response copied"
 msgstr "تم نسخ الرد"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "تم النسخ"
@@ -1864,6 +1868,7 @@ msgstr "(الرمز {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "تفاصيل التصحيح"
@@ -2417,10 +2422,8 @@ msgstr "لا يمكن أن تكون أسماء الحسابات عناوين URL
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "تم تأكيد المنشور الأول. توقف النشر في المجموعات المتبقية لتعذر التحقق من النص المنسق."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "إعادة تسمية الملف الشخصي"
+#~ msgid "Rename profile"
+#~ msgstr "إعادة تسمية الملف الشخصي"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "اللون<0/>"
 msgid "Appearance<0/>"
 msgstr "المظهر<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "مسح المرشحات"
@@ -2598,6 +2602,7 @@ msgstr "لا توجد مفضلات بعد"
 msgid "Use the star beside a theme to save it here."
 msgstr "استخدم النجمة بجانب السمة لحفظها هنا."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "جرّب بحثًا آخر أو امسح المرشحات."
@@ -4386,3 +4391,108 @@ msgstr "ابدأ في حفظ الإعلانات الآن حتى تكون جاه�
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "مسكن"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "البحث في السجلات"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "ابحث عن مجموعات أو رسائل أو رموز أخطاء…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "تصفية السجلات"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "كل الأنشطة"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "الأخطاء والتحذيرات"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "الأخطاء"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "التحذيرات"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "غير مؤكد"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "نسخ تفاصيل تصحيح الأخطاء"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "لا توجد سجلات مطابقة"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "لقد بلغت الحد الأقصى للمحتوى المعلق في هذه المجموعة. جارٍ المتابعة مع المجموعات المتبقية."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "رفض فيسبوك هذا المنشور لأن إحدى معلمات الطلب غير صالحة. جارٍ المتابعة مع المجموعات المتبقية."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "تتم إعادة تشغيل Postika لتثبيت تحديث"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "يفيد فيسبوك بأن هذه الصور نُشرت بالفعل. تحقق من المجموعة؛ لن تتم إعادة محاولة هذا المنشور."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "إزالة بيانات تسجيل الدخول المحفوظة"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "اتركه فارغًا للاحتفاظ بكلمة المرور المحفوظة. أدخل كلمة مرور جديدة إذا غيّرت اسم المستخدم."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "تسجيل الدخول إلى فيسبوك (اختياري)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "تسجيل الدخول تلقائيًا عند الحاجة. أكمل المصادقة الثنائية أو التحقق في Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "اسم المستخدم (البريد الإلكتروني أو الهاتف)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "تُشفّر بيانات تسجيل الدخول المحفوظة على هذا الجهاز."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "تعديل الملف الشخصي"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "تعذرت قراءة بيانات تسجيل الدخول إلى فيسبوك المحفوظة."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "تعذر حفظ بيانات تسجيل الدخول إلى فيسبوك."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "أدخل اسم المستخدم وكلمة المرور أو اترك كليهما فارغًا."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "تعذر الوصول إلى التخزين الآمن لبيانات الاعتماد. افتح قفل حلقة مفاتيح النظام وحاول مجددًا."

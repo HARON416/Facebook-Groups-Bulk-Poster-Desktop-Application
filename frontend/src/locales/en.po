@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "Groups processed"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "Published"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "Awaiting approval"
@@ -721,6 +723,8 @@ msgstr "Copy Facebook response"
 msgid "Response copied"
 msgstr "Response copied"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "Copied"
@@ -1864,6 +1868,7 @@ msgstr " (Code {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "Debug details"
@@ -2417,10 +2422,8 @@ msgstr "Account names cannot be URLs"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "Rename profile"
+#~ msgid "Rename profile"
+#~ msgstr "Rename profile"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "Color<0/>"
 msgid "Appearance<0/>"
 msgstr "Appearance<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "Clear filters"
@@ -2598,6 +2602,7 @@ msgstr "No favorites yet"
 msgid "Use the star beside a theme to save it here."
 msgstr "Use the star beside a theme to save it here."
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "Try another search or clear the filters."
@@ -4386,3 +4391,108 @@ msgstr "Start saving listings now so they’re ready to reuse whenever you publi
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "Home"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "Search logs"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "Search groups, messages, or error codes…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "Filter logs"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "All activity"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "Errors and warnings"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "Errors"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "Warnings"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "Unconfirmed"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "Copy debug details"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "No matching logs"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "You're at the limit for pending content in this group. Continuing with the remaining groups."
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika is restarting to install an update"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "Remove saved login"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "Leave blank to keep the saved password. Enter a new password if you change the username."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "Facebook login (optional)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "Username (email or phone)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "Password"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "Saved login is encrypted on this device."
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "Edit profile"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "Could not read saved Facebook login."
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "Could not save Facebook login."
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "Enter both username and password, or leave both blank."
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "Could not access secure credential storage. Unlock your system keyring and try again."

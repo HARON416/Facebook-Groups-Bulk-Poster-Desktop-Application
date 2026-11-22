@@ -177,7 +177,7 @@ func (s *GroupsService) prepareMarketplaceListingMedia(ctx context.Context, targ
 	if err != nil {
 		return err
 	}
-	if err = waitForFacebookLogin(ctx, page, nil); err != nil {
+	if err = waitForFacebookLogin(ctx, page, nil, s.tryFacebookLogin); err != nil {
 		return err
 	}
 	info, err := page.Context(ctx).Info()
@@ -190,7 +190,7 @@ func (s *GroupsService) prepareMarketplaceListingMedia(ctx context.Context, targ
 		if err = page.Context(ctx).Navigate(target); err != nil {
 			return err
 		}
-		if err = waitForFacebookLogin(ctx, page, nil); err != nil {
+		if err = waitForFacebookLogin(ctx, page, nil, s.tryFacebookLogin); err != nil {
 			return err
 		}
 	}

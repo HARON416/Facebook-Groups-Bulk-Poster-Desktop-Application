@@ -11,15 +11,18 @@ import (
 
 // Display-only outcomes. Cookies, captured bodies and tokens never leave Go.
 type PostOutcome struct {
-	Group      Group  `json:"group"`
-	State      string `json:"state"`
-	Message    string `json:"message"`
-	PostID     string `json:"postId"`
-	URL        string `json:"url"`
-	Code       string `json:"code"`
-	stop       bool
-	diagnostic string
-	response   string
+	Group          Group  `json:"group"`
+	State          string `json:"state"`
+	Message        string `json:"message"`
+	PostID         string `json:"postId"`
+	URL            string `json:"url"`
+	Code           string `json:"code"`
+	stop           bool
+	diagnostic     string
+	response       string
+	alreadyPosted  bool
+	sessionExpired bool
+	postingLimited bool
 }
 
 func facebookObjects(body []byte) ([]map[string]any, bool) {
@@ -70,8 +73,20 @@ func visitRecords(v any, fn func(map[string]any)) {
 	}
 }
 
+const pendingGroupLimitMessage = "You're at the limit for pending content in this group. Continuing with the remaining groups."
+const alreadyPostedMessage = "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+
+// An already-posted response is not publication/approval confirmation, but it
+// must never trigger another create request using the same photos.
+func needsPostConfirmationRetry(outcome PostOutcome) bool {
+	return outcome.State == "unknown" && !outcome.alreadyPosted
+}
+
 func parsePostResponse(body []byte, status int) PostOutcome {
 	result := PostOutcome{State: "unknown", Message: "Facebook did not confirm this post. Check the group before trying again.", stop: true}
+	if status >= 200 && status < 300 && facebookLoginHTML(body) {
+		return PostOutcome{State: "failed", Message: "Facebook requires login or verification. Load groups again.", stop: true, sessionExpired: true}
+	}
 	objects, valid := facebookObjects(body)
 	var failure *PostOutcome
 	failurePriority := -1
@@ -97,28 +112,55 @@ func parsePostResponse(body []byte, status int) PostOutcome {
 			if code == "" {
 				code = stringValue(m["error"])
 			}
-			message := stringValue(m["message"]) + " " + stringValue(m["errorDescription"]) + " " + stringValue(m["errorSummary"])
-			lower := strings.ToLower(message)
+			message := ""
+			for _, key := range []string{"message", "errorDescription", "errorSummary", "summary", "description", "description_raw", "description_html"} {
+				message += " " + stringValue(m[key]) + " " + stringValue(record(m[key])["__html"])
+			}
+			// The extension accepts arbitrary whitespace between the limit words.
+			lower := strings.ToLower(strings.Join(strings.Fields(message), " "))
 			f := PostOutcome{State: "failed", Code: code}
 			priority := 0
 			if code != "" {
 				priority = 1
 			}
 			switch {
-			case code == "1390008" || code == "368" || apiCode == "368" || strings.Contains(lower, "we limit how often") || strings.Contains(lower, "temporarily blocked") || strings.Contains(lower, "temporarily restricted") || strings.Contains(lower, "posting limit") || strings.Contains(lower, "rate limit") || strings.Contains(lower, "posting has been limited") || strings.Contains(lower, "posting has been restricted"):
+			case code == "1390008" || code == "368" || apiCode == "368":
 				f.Message = "Facebook has temporarily limited posting. Try again later."
 				f.stop = true
-				priority = 3
-			case code == "1357006":
-				f.Message = "Facebook could not post to this group. Continuing with the remaining groups."
-				priority = 2
-			case strings.Contains(lower, "limit for pending content"):
-				f.Message = "This group has reached its pending-content limit."
-				priority = 2
-			case code == "190" || code == "102":
+				f.postingLimited = true
+				priority = 4
+			case code == "190" || code == "102" || apiCode == "190" || apiCode == "102" || m["requires_reauth"] == true:
 				f.Message = "Your Facebook session needs login or verification. Load groups again."
 				f.stop = true
+				f.sessionExpired = true
+				priority = 4
+			case code == "1366051":
+				f.State = "unknown"
+				f.Message = alreadyPostedMessage
+				f.alreadyPosted = true
 				priority = 3
+			case code == "1357006" || strings.Contains(lower, "limit for pending content"):
+				// A group quota is not an account posting restriction. As in the
+				// extension, prefer this specific signal over generic limit prose,
+				// including prose nested inside description.__html.
+				f.Message = pendingGroupLimitMessage
+				priority = 3
+			case strings.Contains(lower, "we limit how often") || strings.Contains(lower, "temporarily blocked") || strings.Contains(lower, "temporarily restricted") || strings.Contains(lower, "posting limit") || strings.Contains(lower, "rate limit") || strings.Contains(lower, "posting has been limited") || strings.Contains(lower, "posting has been restricted"):
+				f.Message = "Facebook has temporarily limited posting. Try again later."
+				f.stop = true
+				f.postingLimited = true
+				priority = 2
+			case code == "1349016" && apiCode == "100":
+				f.Message = "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+				priority = 2
+			case code == "4118001":
+				// This rejection applies to the current post. Keep the failure
+				// and response details without stopping the remaining groups.
+				f.Message = "Facebook rejected this post."
+				priority = 2
+			case code != "" && (m["message"] != nil || m["summary"] != nil):
+				f.Message = "Facebook rejected this post."
+				f.stop = true
 			case m["errorSummary"] != nil || m["error"] != nil || lenErrorList(m["errors"]) > 0:
 				f.Message = "Facebook rejected this post."
 				f.stop = true
@@ -165,7 +207,16 @@ func parsePostResponse(body []byte, status int) PostOutcome {
 			confirmed = &r
 		})
 	}
+	if status == 429 {
+		return PostOutcome{State: "failed", Message: "Facebook has temporarily limited posting. Try again later.", stop: true, postingLimited: true}
+	}
+	if status == 401 || status == 403 {
+		return PostOutcome{State: "failed", Message: "Facebook requires login or verification. Load groups again.", stop: true, sessionExpired: true}
+	}
 	if confirmed != nil && failure != nil {
+		if failure.alreadyPosted {
+			return *failure // Avoid resubmitting even when the response contains conflicting story data.
+		}
 		return result // The caller handles bounded retries for unconfirmed results.
 	}
 	if valid && status >= 200 && status < 300 && confirmed != nil {
@@ -173,12 +224,6 @@ func parsePostResponse(body []byte, status int) PostOutcome {
 	}
 	if failure != nil {
 		return *failure
-	}
-	if status == 429 {
-		return PostOutcome{State: "failed", Message: "Facebook has temporarily limited posting. Try again later.", stop: true}
-	}
-	if status == 401 || status == 403 {
-		return PostOutcome{State: "failed", Message: "Facebook requires login or verification. Load groups again.", stop: true}
 	}
 	return result
 }
@@ -313,8 +358,14 @@ func postResponseDiagnostic(body []byte, status int, groupID string) string {
 		return "yes"
 	}
 	returned, postID, layout, approval, mall := "missing", "missing", "missing", "missing", "missing"
+	errorDetails := []string{}
 	objects, _ := facebookObjects(body)
 	for _, object := range objects {
+		visitRecords(object["errors"], func(m map[string]any) {
+			if m["code"] != nil || m["api_error_code"] != nil || m["requires_reauth"] != nil {
+				errorDetails = append(errorDetails, fmt.Sprintf("error code %s · API code %s · requires reauth %s", safeID(stringValue(m["code"])), safeID(stringValue(m["api_error_code"])), flag(m, "requires_reauth")))
+			}
+		})
 		visitRecords(object["data"], func(m map[string]any) {
 			create := record(m["story_create"])
 			if create == nil {
@@ -337,7 +388,11 @@ func postResponseDiagnostic(body []byte, status int, groupID string) string {
 			mall = flag(record(story["to"]), "if_viewer_can_see_pending_post_in_mall")
 		})
 	}
-	return fmt.Sprintf("API confirmation: HTTP %d · requested group %s · returned group %s · post ID %s · layout %s · pending flags %s/%s", status, safeID(groupID), returned, postID, layout, approval, mall)
+	diagnostic := fmt.Sprintf("API confirmation: HTTP %d · requested group %s · returned group %s · post ID %s · layout %s · pending flags %s/%s", status, safeID(groupID), returned, postID, layout, approval, mall)
+	if len(errorDetails) > 0 {
+		diagnostic += " · " + strings.Join(errorDetails, " · ")
+	}
+	return diagnostic
 }
 
 func parseUploadedPhoto(body []byte, status int) (string, PostOutcome) {

@@ -649,9 +649,11 @@ msgid "Groups processed"
 msgstr "กลุ่มที่ประมวลผลแล้ว"
 
 #: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
 
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Awaiting approval"
 msgstr "รอการอนุมัติ"
@@ -721,6 +723,8 @@ msgstr "คัดลอกคำตอบ Facebook"
 msgid "Response copied"
 msgstr "คัดลอกคำตอบแล้ว"
 
+#: src/components/PostingLogView.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/PostingLogView.svelte
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
@@ -1864,6 +1868,7 @@ msgstr "(รหัส {0})"
 #: src/components/FeaturesCard.svelte
 #: src/components/LocalizedFeedback.svelte
 #: src/components/PostEditor.svelte
+#: src/components/PostingLogView.svelte
 #: src/components/UsageGuide.svelte
 msgid "Debug details"
 msgstr "รายละเอียดดีบัก"
@@ -2417,10 +2422,8 @@ msgstr "ชื่อบัญชีต้องไม่ใช่ URL"
 msgid "First post confirmed. Remaining groups stopped because the formatted text could not be verified."
 msgstr "ยืนยันโพสต์แรกแล้ว หยุดการโพสต์ในกลุ่มที่เหลือเนื่องจากไม่สามารถตรวจสอบข้อความที่จัดรูปแบบได้"
 
-#: src/components/AccountDropdown.svelte
-#: src/components/RenameProfileDialog.svelte
-msgid "Rename profile"
-msgstr "เปลี่ยนชื่อโปรไฟล์"
+#~ msgid "Rename profile"
+#~ msgstr "เปลี่ยนชื่อโปรไฟล์"
 
 #: src/Workspace.svelte
 #: src/components/PostingLogs.svelte
@@ -2576,6 +2579,7 @@ msgstr "สี<0/>"
 msgid "Appearance<0/>"
 msgstr "รูปลักษณ์<0/>"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Clear filters"
 msgstr "ล้างตัวกรอง"
@@ -2598,6 +2602,7 @@ msgstr "ยังไม่มีรายการโปรด"
 msgid "Use the star beside a theme to save it here."
 msgstr "ใช้ดาวข้างธีมเพื่อบันทึกไว้ที่นี่"
 
+#: src/components/PostingLogView.svelte
 #: src/components/ThemePicker.svelte
 msgid "Try another search or clear the filters."
 msgstr "ลองค้นหาใหม่หรือล้างตัวกรอง"
@@ -4386,3 +4391,108 @@ msgstr "เริ่มบันทึกโฆษณาตอนนี้เพ
 #: src/components/MarketplaceListings.svelte
 msgid "Home"
 msgstr "ที่อยู่อาศัย"
+
+#: src/components/PostingLogView.svelte
+msgid "Search logs"
+msgstr "ค้นหาบันทึก"
+
+#: src/components/PostingLogView.svelte
+msgid "Search groups, messages, or error codes…"
+msgstr "ค้นหากลุ่ม ข้อความ หรือรหัสข้อผิดพลาด…"
+
+#: src/components/PostingLogView.svelte
+msgid "Filter logs"
+msgstr "กรองบันทึก"
+
+#: src/components/PostingLogView.svelte
+msgid "All activity"
+msgstr "กิจกรรมทั้งหมด"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors and warnings"
+msgstr "ข้อผิดพลาดและคำเตือน"
+
+#: src/components/PostingLogView.svelte
+msgid "Errors"
+msgstr "ข้อผิดพลาด"
+
+#: src/components/PostingLogView.svelte
+msgid "Warnings"
+msgstr "คำเตือน"
+
+#: src/components/PostingLogView.svelte
+msgid "Unconfirmed"
+msgstr "ยังไม่ยืนยัน"
+
+#: src/components/PostingLogView.svelte
+msgid "Copy debug details"
+msgstr "คัดลอกรายละเอียดการดีบัก"
+
+#: src/components/PostingLogView.svelte
+msgid "No matching logs"
+msgstr "ไม่มีบันทึกที่ตรงกัน"
+
+#: src/components/LogMessage.svelte
+msgid "You're at the limit for pending content in this group. Continuing with the remaining groups."
+msgstr "คุณถึงขีดจำกัดเนื้อหาที่รออนุมัติในกลุ่มนี้แล้ว กำลังดำเนินการต่อกับกลุ่มที่เหลือ"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook rejected this post because a request parameter was invalid. Continuing with the remaining groups."
+msgstr "Facebook ปฏิเสธโพสต์นี้เนื่องจากพารามิเตอร์คำขอไม่ถูกต้อง กำลังดำเนินการต่อกับกลุ่มที่เหลือ"
+
+#: src/components/LogMessage.svelte
+msgid "Postika is restarting to install an update"
+msgstr "Postika กำลังเริ่มใหม่เพื่อติดตั้งการอัปเดต"
+
+#: src/components/LogMessage.svelte
+msgid "Facebook reports these photos were already posted. Check the group; this post will not be retried."
+msgstr "Facebook แจ้งว่ารูปภาพเหล่านี้ถูกโพสต์แล้ว โปรดตรวจสอบกลุ่ม ระบบจะไม่ลองส่งโพสต์นี้อีก"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Remove saved login"
+msgstr "ลบข้อมูลเข้าสู่ระบบที่บันทึกไว้"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Leave blank to keep the saved password. Enter a new password if you change the username."
+msgstr "เว้นว่างเพื่อเก็บรหัสผ่านเดิม หากเปลี่ยนชื่อผู้ใช้ ให้กรอกรหัสผ่านใหม่"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Facebook login (optional)"
+msgstr "การเข้าสู่ระบบ Facebook (ไม่บังคับ)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Sign in automatically when needed. Complete 2FA or verification in Chrome."
+msgstr "เข้าสู่ระบบอัตโนมัติเมื่อจำเป็น ทำการยืนยันตัวตนสองขั้นตอนหรือการตรวจสอบใน Chrome ให้เสร็จสิ้น"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Username (email or phone)"
+msgstr "ชื่อผู้ใช้ (อีเมลหรือโทรศัพท์)"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/components/FacebookLoginFields.svelte
+msgid "Saved login is encrypted on this device."
+msgstr "ข้อมูลเข้าสู่ระบบที่บันทึกไว้ถูกเข้ารหัสบนอุปกรณ์นี้"
+
+#: src/components/AccountDropdown.svelte
+#: src/components/RenameProfileDialog.svelte
+msgid "Edit profile"
+msgstr "แก้ไขโปรไฟล์"
+
+#: src/components/LogMessage.svelte
+msgid "Could not read saved Facebook login."
+msgstr "ไม่สามารถอ่านข้อมูลเข้าสู่ระบบ Facebook ที่บันทึกไว้ได้"
+
+#: src/components/LogMessage.svelte
+msgid "Could not save Facebook login."
+msgstr "ไม่สามารถบันทึกข้อมูลเข้าสู่ระบบ Facebook ได้"
+
+#: src/components/LogMessage.svelte
+msgid "Enter both username and password, or leave both blank."
+msgstr "กรอกทั้งชื่อผู้ใช้และรหัสผ่าน หรือเว้นว่างทั้งสองช่อง"
+
+#: src/components/LogMessage.svelte
+msgid "Could not access secure credential storage. Unlock your system keyring and try again."
+msgstr "ไม่สามารถเข้าถึงที่เก็บข้อมูลรับรองที่ปลอดภัยได้ โปรดปลดล็อกพวงกุญแจระบบแล้วลองอีกครั้ง"
