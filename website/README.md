@@ -113,13 +113,8 @@ native update delivery verification is in progress.
 
 ## Fonts
 
-- Inter 4.1 variable WOFF2, upright and italic: body and controls. Its license
-  is included in `static/fonts/inter/LICENSE.txt`.
-- Satoshi Black OTF (weight 900): headings; Bold (700): wordmark. The supplied CDNFonts ZIP has no license; obtain
-  the official webfont kit and license from <https://www.fontshare.com/fonts/satoshi>
-  before publication, then replace its `@font-face` source with the supplied
-  WOFF2. Do not convert the original font files.
-- Originals remain in `font-sources/`, outside the publicly served directory.
+- Geist Sans variable WOFF2, upright and italic, is used for headings, body text,
+  and controls. Its license is included in `static/fonts/geist/LICENSE.txt`.
 
 The stylesheet uses rem sizing, a 62.5% root font size, 1.6rem body text, a reset
 including pseudo-elements, custom scrollbars, and reduced-motion support.

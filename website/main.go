@@ -92,13 +92,13 @@ func newHandler(release Release) http.Handler {
 			page := Page{
 				Release:        release,
 				DownloadGroups: groupDownloads(release.Downloads),
-				Title:          "Facebook Group Auto Poster for Desktop | Postika",
-				Description:    "Post to multiple Facebook groups with Postika. A desktop auto poster with scheduling, multiple accounts, 33 interface languages, and clear posting logs.",
+				Title:          "Facebook Group Auto Poster for Chrome and Desktop | Postika",
+				Description:    "Post to multiple Facebook groups with Postika for Chrome or desktop. Prepare a post, choose your groups, and post now or schedule a queue.",
 				Canonical:      "https://postika.softwrhq.com/",
 			}
 			if name == "downloads" {
 				page.Title = "Download Postika — Facebook Group Auto Poster"
-				page.Description = "Download Postika for Windows, macOS, and Linux. Choose your desktop Facebook group auto poster installer and find the latest release notes."
+				page.Description = "Get the Postika Chrome extension or download the desktop app for Windows, macOS, and Linux."
 				page.Canonical = "https://postika.softwrhq.com/downloads"
 			}
 			if name == "release" {

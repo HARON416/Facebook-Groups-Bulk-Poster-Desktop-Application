@@ -50,6 +50,9 @@ func TestPublicPagesAndAssets(t *testing.T) {
 			if response.Body.Len() == 0 {
 				t.Fatal("empty response")
 			}
+			if (path == "/" || path == "/downloads") && !strings.Contains(response.Body.String(), "lphjckpophfkedacijahclaoenhikcgo") {
+				t.Fatal("missing Chrome Web Store link")
+			}
 			if path == "/downloads" {
 				body := response.Body.String()
 				if strings.Count(body, `class="button button-download"`) != 8 {

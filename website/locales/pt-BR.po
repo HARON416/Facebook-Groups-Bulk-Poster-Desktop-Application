@@ -330,3 +330,72 @@ msgstr "Buscar idiomas…"
 
 msgid "Try a different name."
 msgstr "Tente outro nome."
+
+msgid "A Facebook group auto poster helps you share a prepared post across the groups you select. Postika offers a Chrome extension and a desktop app with post editing, group selection, scheduling, and posting activity."
+msgstr "A Facebook group auto poster helps you share a prepared post across the groups you select. Postika offers a Chrome extension and a desktop app with post editing, group selection, scheduling, and posting activity."
+
+msgid "Add to Chrome"
+msgstr "Add to Chrome"
+
+msgid "Choose the Chrome extension or the desktop app. Both work with your Facebook account."
+msgstr "Choose the Chrome extension or the desktop app. Both work with your Facebook account."
+
+msgid "Desktop version"
+msgstr "Desktop version"
+
+msgid "Enlarge screenshot: Postika Chrome extension post composer"
+msgstr "Enlarge screenshot: Postika Chrome extension post composer"
+
+msgid "Explore the desktop app"
+msgstr "Explore the desktop app"
+
+msgid "For Windows, macOS, and Linux. Requires Chrome or Chromium."
+msgstr "For Windows, macOS, and Linux. Requires Chrome or Chromium."
+
+msgid "For the extension, install it in Chrome and sign in to Facebook. For the desktop app, you need Windows, macOS, or Linux and an installed Chrome or Chromium browser."
+msgstr "For the extension, install it in Chrome and sign in to Facebook. For the desktop app, you need Windows, macOS, or Linux and an installed Chrome or Chromium browser."
+
+msgid "In the desktop app, multiple accounts can run their posting queues in parallel. Each account has a separate browser session, groups, drafts, and posting settings. Switching accounts doesn’t interrupt the other queues."
+msgstr "In the desktop app, multiple accounts can run their posting queues in parallel. Each account has a separate browser session, groups, drafts, and posting settings. Switching accounts doesn’t interrupt the other queues."
+
+msgid "Keep your computer awake while a queue runs. Keep Chrome open for the extension, or Postika open for the desktop app. Desktop queues and posting logs aren’t restored after quitting."
+msgstr "Keep your computer awake while a queue runs. Keep Chrome open for the extension, or Postika open for the desktop app. Desktop queues and posting logs aren’t restored after quitting."
+
+msgid "No Postika account is needed. Facebook’s limits and group rules still apply."
+msgstr "No Postika account is needed. Facebook’s limits and group rules still apply."
+
+msgid "Post from your Chrome side panel."
+msgstr "Post from your Chrome side panel."
+
+msgid "Post to Facebook groups from Chrome’s side panel using the account you’re signed in to."
+msgstr "Post to Facebook groups from Chrome’s side panel using the account you’re signed in to."
+
+msgid "Post to multiple Facebook groups without repeating the same steps. Write once, choose your groups, and post now or schedule for later. Use Postika in Chrome or as a desktop app."
+msgstr "Post to multiple Facebook groups without repeating the same steps. Write once, choose your groups, and post now or schedule for later. Use Postika in Chrome or as a desktop app."
+
+msgid "Postika Chrome extension post composer"
+msgstr "Postika Chrome extension post composer"
+
+msgid "Postika for Chrome"
+msgstr "Postika for Chrome"
+
+msgid "Postika for desktop"
+msgstr "Postika for desktop"
+
+msgid "The Postika Chrome extension works with the Facebook account already signed in to Chrome. Create an image post, select your groups, and start or schedule a paced queue. Your draft and group selections are saved on your device."
+msgstr "The Postika Chrome extension works with the Facebook account already signed in to Chrome. Create an image post, select your groups, and start or schedule a paced queue. Your draft and group selections are saved on your device."
+
+msgid "Yes. Keep your computer awake while a queue is scheduled or running. For the extension, keep Chrome open; for the desktop app, keep Postika open. Desktop queues and posting logs are not restored after quitting."
+msgstr "Yes. Keep your computer awake while a queue is scheduled or running. For the extension, keep Chrome open; for the desktop app, keep Postika open. Desktop queues and posting logs are not restored after quitting."
+
+msgid "Yes. The Chrome extension runs in your browser using the Facebook account signed in to Chrome. Postika is also available as a separate desktop app for Windows, macOS, and Linux."
+msgstr "Yes. The Chrome extension runs in your browser using the Facebook account signed in to Chrome. Postika is also available as a separate desktop app for Windows, macOS, and Linux."
+
+msgid "Reach your groups."
+msgstr "Reach your groups."
+
+msgid "Write once."
+msgstr "Write once."
+
+msgid "Write once. <0>Reach your groups.</0>"
+msgstr "Write once. <0>Reach your groups.</0>"

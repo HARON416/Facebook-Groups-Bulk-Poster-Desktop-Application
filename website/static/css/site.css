@@ -41,12 +41,16 @@ p { text-wrap: pretty; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 4.8rem; padding: 1.2rem 2.2rem; border: 0; border-radius: .8rem; font-size: 1.4rem; font-weight: 600; line-height: 1.5; text-align: center; }
 .button-primary, .button-download, .refresh-release { background: var(--accent); color: var(--on-accent); }
 .button-primary:hover, .button-download:hover, .refresh-release:hover:not(:disabled) { background: var(--accent-hover); color: var(--on-accent); }
+.button-secondary { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.button-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .hero .button-primary { min-width: 22rem; }
 .text-link { font-size: 1.4rem; text-decoration: underline; }
 .platform-link { color: var(--muted); font-size: 1.3rem; }
 .platform-link:hover { color: var(--accent); }
 
 .feature-cards { display: flex; flex-direction: column; gap: 2.8rem; padding-block: 4.8rem var(--section-gap); }
+.features-heading { margin-top: 2rem; font-size: var(--section-title); }
+.extension-action { margin-top: 2rem; }
 .feature-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2.4rem, 4vw, 5.6rem); min-width: 0; padding: clamp(2rem, 2.5vw, 3.2rem); border: 1px solid var(--line); border-radius: 1.6rem; background: var(--surface); }
 .card-copy { min-width: 0; }
 .card-copy h2 { max-width: 24ch; font-size: clamp(2.6rem, 2.4vw, 3.2rem); line-height: 1.15; }
@@ -79,9 +83,14 @@ p { text-wrap: pretty; }
 .downloads { max-width: 96rem; padding-block: 5.6rem 7.2rem; }
 .downloads h1 { font-size: clamp(3.2rem, 4vw, 4.4rem); line-height: 1.15; }
 .download-intro { margin-top: 1.6rem; color: var(--muted); font-size: 1.6rem; line-height: 1.7; }
+.extension-download { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 3.2rem; padding: 2.4rem; border: 1px solid var(--line); border-radius: 1.6rem; background: var(--surface); }
+.extension-download h2, .desktop-heading h2 { font-size: 2.2rem; line-height: 1.3; }
+.extension-download p, .desktop-heading > p:not(.release-version) { max-width: 60ch; margin-top: .8rem; color: var(--muted); font-size: 1.4rem; line-height: 1.7; }
+.extension-download .button { flex-shrink: 0; }
+.desktop-heading { margin-top: 4rem; }
 .download-status, .release-version { margin-top: 1.2rem; color: var(--muted); font-size: 1.4rem; line-height: 1.7; }
 .release-version { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; }
-.platforms { margin-top: 4rem; border-top: 1px solid var(--line); }
+.platforms { margin-top: 2rem; border-top: 1px solid var(--line); }
 .download-platform { display: grid; grid-template-columns: 18rem minmax(0, 1fr); column-gap: 4rem; padding-block: 2.8rem; border-bottom: 1px solid var(--line); }
 .download-os { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 1rem; padding-top: .8rem; }
 .download-os > svg { width: 2.8rem; height: 2.8rem; flex-shrink: 0; fill: var(--ink); }
@@ -136,6 +145,7 @@ p { text-wrap: pretty; }
   .footer { flex-direction: column; }
   .footer-links { max-width: none; }
   .downloads { padding-block: 3.2rem 4.8rem; }
+  .extension-download { align-items: flex-start; flex-direction: column; }
   .platforms { margin-top: 2.8rem; }
   .download-platform { grid-template-columns: 1fr; padding-block: 2.4rem; }
   .download-os { padding-top: 0; margin-bottom: 1.2rem; }
@@ -260,4 +270,84 @@ html.screenshot-open { overflow: hidden; }
 @media (max-width: 420px) {
   .language-picker { width: 13rem; }
   .download-row { flex-wrap: wrap; }
+}
+
+/* Postika's light presentation pairs a soft blue canvas with familiar, readable controls. */
+:root[data-theme='light']:not([data-palette]) {
+  --bg: #d8e4fa;
+  --surface: #eff4ff;
+  --surface-subtle: #c1d3f5;
+  --surface-hover: #e1ebfc;
+  --border: #b3c4e1;
+  --text: #161e30;
+  --text-strong: #101625;
+  --text-secondary: #435371;
+  --accent: #172c4a;
+  --accent-hover: #2a466a;
+  --on-accent: #fff;
+  --accent-soft: #b6cbed;
+}
+body { padding-top: 9.6rem; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; }
+.site-header { top: 1.6rem; inset-inline: 0; height: 6.4rem; width: min(112rem, calc(100% - 4rem)); margin-inline: auto; border: 0; border-radius: 4rem; background: var(--surface); box-shadow: 0 1rem 2.8rem var(--shadow); }
+.site-nav { width: auto; padding-inline: 1.6rem; gap: 2rem; }
+.brand { font-size: 2.2rem; }
+.nav-links { font-size: 1.4rem; }
+.nav-download { border-radius: 3rem; min-height: 4.4rem; }
+.hero { padding-top: clamp(5rem, 7vw, 9rem); }
+.hero h1 { max-width: 18ch; font-size: clamp(4.8rem, 6vw, 7.6rem); line-height: 1; }
+.accent-word { color: var(--muted); }
+.hero-copy { max-width: 59rem; margin-top: 2rem; font-size: 1.7rem; line-height: 1.6; }
+.hero-actions { flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 2.8rem; }
+.hero-actions .button { min-width: 0; border-radius: 3rem; }
+.hero-actions .platform-link { flex-basis: 100%; margin-top: .4rem; }
+.hero-preview { width: min(88rem, 90%); margin: 6rem auto 0; }
+.hero-preview img { display: block; width: 100%; height: auto; border-radius: 1.2rem; box-shadow: 0 2rem 5rem var(--shadow-strong); }
+.feature-cards { gap: 0; padding-block: 8rem var(--section-gap); }
+.feature-card { min-height: 46rem; padding: clamp(4rem, 6vw, 8rem) 0; gap: clamp(4rem, 6vw, 9rem); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+.card-copy h2 { max-width: 16ch; font-size: clamp(3.2rem, 3.7vw, 5rem); line-height: 1.04; }
+.card-copy > p { font-size: 1.6rem; line-height: 1.7; }
+.card-screenshot img { border-radius: 1rem; box-shadow: 0 1.6rem 4rem var(--shadow); }
+.features-heading { text-align: center; margin: 6rem 0 4rem; font-size: clamp(3.4rem, 4vw, 5.2rem); }
+.extension-action { border-radius: 3rem; }
+.faq { max-width: 78rem; text-align: center; }
+.faq h2 { font-size: clamp(3.4rem, 4vw, 5.2rem); }
+.faq details { text-align: start; margin-top: .8rem; padding-inline: 2rem; border: 0; border-radius: 1.2rem; background: var(--surface); }
+.faq details:first-of-type { border: 0; }
+.faq summary { min-height: 6rem; }
+.footer { padding-block: 5rem 7rem; }
+.downloads { max-width: 100rem; padding-block: 7rem 10rem; }
+.download-heading { text-align: center; }
+.downloads h1 { font-size: clamp(4.8rem, 6vw, 7rem); line-height: 1.05; }
+.download-intro { max-width: 60rem; margin-inline: auto; }
+.extension-download { margin-top: 5rem; padding: 3rem; border: 0; border-radius: 1.6rem; background: var(--surface); box-shadow: 0 1.6rem 3.5rem var(--shadow); }
+.extension-download .button { border-radius: 3rem; }
+.desktop-heading { text-align: center; margin-top: 7rem; }
+.desktop-heading h2 { font-size: clamp(3rem, 3.5vw, 4.4rem); }
+.desktop-heading > p:not(.release-version) { margin-inline: auto; }
+.release-version { justify-content: center; }
+.platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.6rem; margin-top: 3rem; border: 0; }
+.download-platform { display: block; height: 100%; padding: 3rem; border: 0; border-radius: 1.6rem; background: var(--surface); box-shadow: 0 1.6rem 3.5rem var(--shadow); }
+.download-os { padding: 0 0 1rem; }
+.download-row { gap: 1.2rem; }
+.download-row + .download-row { border-color: var(--line); }
+.button-download { border-radius: .8rem; }
+.platform-note { margin-top: 1.6rem; }
+.download-notes { margin-top: 4rem; }
+@media (max-width: 760px) {
+  body { padding-top: 8.2rem; }
+  .site-header { top: 1rem; height: 6rem; width: calc(100% - 2.4rem); }
+  .site-nav { width: auto; gap: .8rem; padding-inline: 1.2rem; }
+  .hero { padding-top: 4rem; }
+  .hero h1 { max-width: 14ch; font-size: clamp(4.3rem, 10vw, 6rem); }
+  .hero-actions { gap: .8rem; }
+  .hero-preview { width: 100%; margin-top: 4rem; }
+  .feature-cards { padding-top: 5rem; }
+  .feature-card { min-height: 0; padding: 4.8rem 0; gap: 3rem; }
+  .features-heading { margin: 4rem 0 3rem; }
+  .downloads { padding-block: 5rem 6rem; }
+  .extension-download { margin-top: 3.2rem; padding: 2.4rem; }
+  .desktop-heading { margin-top: 5rem; }
+  .platforms { grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .download-platform { padding: 2.4rem; }
 }

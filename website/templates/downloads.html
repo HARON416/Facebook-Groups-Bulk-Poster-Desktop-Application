@@ -3,10 +3,14 @@
 <main id="main" class="downloads wrap">
   <header class="download-heading">
     <h1>Download Postika</h1>
-    <p class="download-intro">Choose a version for your computer. Requires Chrome or Chromium.</p>
-    {{if .Version}}<p class="release-version">Version <strong>{{.Version}}</strong><time datetime="{{.Date}}" data-release-date="{{.Date}}">{{.Date}}</time></p>{{end}}
+    <p class="download-intro">Choose the Chrome extension or the desktop app. Both work with your Facebook account.</p>
   </header>
 
+  <section class="extension-download" aria-labelledby="extension-download-heading">
+    <div><h2 id="extension-download-heading">Postika for Chrome</h2><p>Post to Facebook groups from Chrome’s side panel using the account you’re signed in to.</p></div>
+    <a class="button button-primary" href="https://chromewebstore.google.com/detail/postika-%E2%80%93-facebook-groups/lphjckpophfkedacijahclaoenhikcgo">Add to Chrome</a>
+  </section>
+  <div class="desktop-heading"><h2>Postika for desktop</h2><p>For Windows, macOS, and Linux. Requires Chrome or Chromium.</p>{{if .Version}}<p class="release-version">Desktop version <strong>{{.Version}}</strong><time datetime="{{.Date}}" data-release-date="{{.Date}}">{{.Date}}</time></p>{{end}}</div>
   <div class="platforms">
     {{range .DownloadGroups}}{{if .Downloads}}
     <section class="download-platform" data-platform="{{.OS}}" aria-labelledby="platform-{{.OS}}">
@@ -29,7 +33,7 @@
   <section class="download-notes" aria-labelledby="before-heading">
     <h2 id="before-heading">Before you start</h2>
     <div>
-      <p>Keep Postika open and your computer awake while a queue runs. Queues and posting logs aren’t restored after quitting.</p>
+      <p>Keep your computer awake while a queue runs. Keep Chrome open for the extension, or Postika open for the desktop app. Desktop queues and posting logs aren’t restored after quitting.</p>
       <a class="text-link" href="mailto:haronkibetrutoh@gmail.com">Report a problem</a>
     </div>
   </section>
