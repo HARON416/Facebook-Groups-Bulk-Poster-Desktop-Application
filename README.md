@@ -284,6 +284,22 @@ version options, package formats, retry behavior, and the optional GitHub Action
 workflow. [Release acceptance](docs/RELEASING.md#release-gates) covers native
 installation and update testing.
 
+## Server deployment
+
+Build and upload the executable:
+
+```sh
+GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o build . && rsync -a --progress build kibet@159.203.32.238:/home/kibet/postika
+```
+
+In an existing server session, find the systemd service name, then restart it
+and check its status. Replace `<service-name>` with the name shown by the first
+command:
+
+```sh
+sudo systemctl daemon-reload && sudo systemctl enable postika && sudo systemctl restart postika && systemctl status postika --no-pager && journalctl -u postika -f -q
+```
+
 ## Project layout
 
 | Path | Purpose |
@@ -306,6 +322,8 @@ AppArmor policy may be blocking user namespaces. The development profile grants
 permission to this checkout's executable without disabling the WebKit sandbox:
 
 ```sh
+sudo nano /etc/systemd/system/postika.service
+
 sudo install -m 644 build/linux/postika-dev.apparmor /etc/apparmor.d/postika-dev
 sudo apparmor_parser -r /etc/apparmor.d/postika-dev
 ```

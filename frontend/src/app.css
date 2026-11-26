@@ -1,17 +1,17 @@
 @font-face {
-  font-family: "InterVariable";
+  font-family: "Geist";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/inter/InterVariable.woff2") format("woff2");
+  src: url("/fonts/geist/Geist-Variable.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "InterVariable";
+  font-family: "Geist";
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/inter/InterVariable-Italic.woff2") format("woff2");
+  src: url("/fonts/geist/Geist-Italic.woff2") format("woff2");
 }
 
 :root {
@@ -24,7 +24,7 @@
   --ui-field-gap: .8rem;
   --ui-panel-radius: 1rem;
   --ui-input-radius: .6rem;
-  font-family: "InterVariable", system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
   font-optical-sizing: auto;
   color: var(--text);
   background: var(--bg);

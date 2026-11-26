@@ -1,6 +1,6 @@
 # App UI style reference
 
-The desktop app uses InterVariable and the shared rules in `src/app.css`.
+The desktop app uses Geist and the shared rules in `src/app.css`.
 Use those rules for new screens and dialogs; the public website has its own
 styles. Values below describe the existing app scale, not a new visual identity.
 

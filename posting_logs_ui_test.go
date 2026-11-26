@@ -224,7 +224,7 @@ func TestPostingLogsUI(t *testing.T) {
 		}
 	}
 	await(`() => document.querySelector('.timeline')?.textContent.includes('Activity 151') && document.querySelector('[aria-current="page"]')?.textContent==='4'`)
-	await(`async () => {await document.fonts.ready; return getComputedStyle(document.querySelector('.timeline')).fontFamily.includes('InterVariable') && getComputedStyle(document.querySelector('.controls button')).fontFamily.includes('InterVariable') && [...document.fonts].some(font => font.family === 'InterVariable' && font.status === 'loaded');}`)
+	await(`async () => {await document.fonts.ready; return getComputedStyle(document.querySelector('.timeline')).fontFamily.includes('Geist') && getComputedStyle(document.querySelector('.controls button')).fontFamily.includes('Geist') && [...document.fonts].some(font => font.family === 'Geist' && font.status === 'loaded');}`)
 	await(`() => document.querySelector('.level')?.textContent==='INFO'`)
 	// Native auxiliary close hides the webview. No polling should survive it;
 	// reopen resumes exactly one session and immediately catches up with logs.
